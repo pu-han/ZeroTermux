@@ -24,8 +24,6 @@ com-google-code-gson-gson = { group = "com.google.code.gson", name = "gson", ver
 com-google-guava-guava = { group = "com.google.guava", name = "guava", version = "33.8.0-android" }
 com-google-zxing-core = { group = "com.google.zxing", name = "core", version = "3.6.0" }
 com-googlecode-plist-dd-plist = { group = "com.googlecode.plist", name = "dd-plist", version = "1.32.0" }
-com-lzy-net-okgo = { group = "com.lzy.net", name = "okgo", version = "3.0.4" }
-com-mallotec-reb-plugin-locale = { group = "com.mallotec.reb", name = "plugin-locale", version = "1.0.12" }
 com-scottyab-rootbeer-lib = { group = "com.scottyab", name = "rootbeer-lib", version = "0.1.2" }
 com-squareup-okhttp3-okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version = "5.5.1" }
 com-tananaev-adblib = { group = "com.tananaev", name = "adblib", version = "1.3" }

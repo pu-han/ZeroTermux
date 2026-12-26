@@ -8,9 +8,6 @@ import android.widget.Toast;
 
 import com.example.xh_lib.application.XHApplication;
 import com.hzy.lib7z.Z7Extractor;
-import com.lzy.okgo.OkGo;
-import com.mallotec.reb.localeplugin.LocaleConstant;
-import com.mallotec.reb.localeplugin.LocalePlugin;
 
 import com.termux.BuildConfig;
 import com.termux.shared.errors.Error;
@@ -44,9 +41,7 @@ import com.zp.z_file.util.ZFileUUtils;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.io.UnsupportedEncodingException;
-import java.util.concurrent.TimeUnit;
 
-import okhttp3.OkHttpClient;
 
 // ZeroTermux add {@
 //public class TermuxApplication extends Application {
@@ -56,7 +51,7 @@ public class TermuxApplication extends XHApplication {
 
     @Override
     protected void attachBaseContext(Context base) {
-        super.attachBaseContext(base);
+        super.attachBaseContext(com.termux.zerocore.locale.ZtLocale.wrap(base));
         installEarlyCrashLogger(base);
         // 先搬走超大的旧历史，别让启动流程读爆内存
         LegacyClipboardStartup.prepare(base);
@@ -195,17 +190,10 @@ public class TermuxApplication extends XHApplication {
 
         LogUtils.isShow = UserSetManage.Companion.get().getZTUserBean().isOutputLOG();
 
-        LocalePlugin.INSTANCE.init(this, LocaleConstant.CUSTOM_WAY_TO_UPDATE_INTERFACE); // RECREATE mode two-arg registerReceiver crashes target34+
-        OkGo.getInstance().init(this);
         ZFileManageHelp.getInstance().init(new MyFileImageListener());
         ZFileManageHelp.getInstance().setFileOperateListener(new MyZFileOperateListener());
         ZFileManageHelp.getInstance().setFileOpenListener(new MyZFileOpenListener());
         ZFileConfiguration.Companion.setMApplicationContext(this);
-        OkHttpClient okHttpClient = OkGo.getInstance().getOkHttpClient();
-
-        okHttpClient.newBuilder().connectTimeout(10, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS)
-            .build();
-        OkGo.getInstance().setOkHttpClient(okHttpClient);
 
         Thread.setDefaultUncaughtExceptionHandler((thread, e) -> {
             ZtCrashHistoryRecorder.record(TermuxApplication.this, thread, e);

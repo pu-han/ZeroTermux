@@ -5,16 +5,14 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.appcompat.app.AlertDialog
-import com.lzy.okgo.OkGo
-import com.lzy.okgo.callback.StringCallback
-import com.lzy.okgo.model.Response
+import com.termux.zerocore.http.ZtHttp
 import com.termux.BuildConfig
 import com.termux.R
 import org.json.JSONObject
 
 object UpdateChecker {
 
-    private const val API = "https://api.github.com/repos/HANPU5838/ZeroTermux/releases/latest"
+    private const val API = "https://api.github.com/repos/pu-han/ZeroTermux/releases/latest"
     private const val PREFS = "zt_update_check"
     private const val KEY_LAST = "last_check"
     private const val KEY_SEEN = "seen_tag"
@@ -29,12 +27,9 @@ object UpdateChecker {
     )
 
     fun checkNow(activity: Activity) {
-        OkGo.get<String>(API)
-            .headers("User-Agent", "ZeroTermux/${BuildConfig.VERSION_NAME}")
-            .headers("Accept", "application/vnd.github+json")
-            .execute(object : StringCallback() {
-                override fun onSuccess(response: Response<String>) {
-                    val release = parse(response.body()) ?: return
+        fetch(object : ZtHttp.StringResult {
+                override fun onSuccess(body: String) {
+                    val release = parse(body) ?: return
                     activity.runOnUiThread {
                         if (activity.isFinishing) return@runOnUiThread
                         if (isNewer(release.version, BuildConfig.VERSION_NAME ?: return@runOnUiThread)) {
@@ -48,7 +43,7 @@ object UpdateChecker {
                     }
                 }
 
-                override fun onError(response: Response<String>) {
+                override fun onError(error: Throwable) {
                     activity.runOnUiThread {
                         android.widget.Toast.makeText(
                             activity, R.string.update_check_failed,
@@ -64,12 +59,9 @@ object UpdateChecker {
         val now = System.currentTimeMillis()
         if (now - prefs.getLong(KEY_LAST, 0L) < INTERVAL) return
         prefs.edit().putLong(KEY_LAST, now).apply()
-        OkGo.get<String>(API)
-            .headers("User-Agent", "ZeroTermux/${BuildConfig.VERSION_NAME}")
-            .headers("Accept", "application/vnd.github+json")
-            .execute(object : StringCallback() {
-                override fun onSuccess(response: Response<String>) {
-                    val release = parse(response.body()) ?: return
+        fetch(object : ZtHttp.StringResult {
+                override fun onSuccess(body: String) {
+                    val release = parse(body) ?: return
                     if (!isNewer(release.version, BuildConfig.VERSION_NAME ?: return)) return
                     if (prefs.getString(KEY_SEEN, null) == release.tag) return
                     activity.runOnUiThread {
@@ -78,9 +70,20 @@ object UpdateChecker {
                     }
                 }
 
-                override fun onError(response: Response<String>) {
+                override fun onError(error: Throwable) {
                 }
             })
+    }
+
+    private fun fetch(result: ZtHttp.StringResult) {
+        ZtHttp.getString(
+            API,
+            mapOf(
+                "User-Agent" to "ZeroTermux/${BuildConfig.VERSION_NAME}",
+                "Accept" to "application/vnd.github+json",
+            ),
+            result,
+        )
     }
 
     private fun show(activity: Activity, release: Release) {

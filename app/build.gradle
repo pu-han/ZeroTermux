@@ -63,7 +63,6 @@ android {
         implementation libs.com.google.code.gson.gson
         // profileinstaller removed: no baseline profile shipped, provider was idle
         //网络框架
-        implementation libs.com.lzy.net.okgo
         //switch Btn
         implementation libs.com.github.iielse.switchbutton
 
@@ -115,7 +114,6 @@ android {
         // deepseek
         implementation libs.com.squareup.okhttp3.okhttp
 
-        implementation libs.com.mallotec.reb.plugin.locale
 
         // jsoup removed: zero imports in the whole source tree
         // @}

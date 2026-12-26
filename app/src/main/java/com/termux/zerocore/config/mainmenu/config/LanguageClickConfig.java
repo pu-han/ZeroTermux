@@ -9,7 +9,7 @@ import android.view.View;
 
 import com.example.xh_lib.utils.LogUtils;
 import com.example.xh_lib.utils.UUtils;
-import com.mallotec.reb.localeplugin.utils.LocaleHelper;
+import com.termux.zerocore.locale.ZtLocale;
 import com.termux.R;
 import com.termux.app.TermuxActivity;
 import com.termux.zerocore.config.mainmenu.MainMenuPackageManager;
@@ -62,18 +62,15 @@ public class LanguageClickConfig extends BaseMenuClickConfig implements MenuLeft
         switch (id) {
             // 中文
             case 30:
-                LocaleHelper.Companion.getInstance()
-                    .language(getLocale("2")).apply(mContext);
+                ZtLocale.apply(mContext, getLocale("2"));
                 break;
             // 英文
             case 31:
-                LocaleHelper.Companion.getInstance()
-                    .language(getLocale("1")).apply(mContext);
+                ZtLocale.apply(mContext, getLocale("1"));
                 break;
             // 印尼语
             case 32:
-                LocaleHelper.Companion.getInstance()
-                    .language(getLocale("3")).apply(mContext);
+                ZtLocale.apply(mContext, getLocale("3"));
                 break;
         }
 

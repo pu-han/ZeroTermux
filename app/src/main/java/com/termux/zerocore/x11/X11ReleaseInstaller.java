@@ -7,10 +7,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.lzy.okgo.OkGo;
-import com.lzy.okgo.callback.FileCallback;
-import com.lzy.okgo.callback.StringCallback;
-import com.lzy.okgo.model.Response;
+import com.termux.zerocore.http.ZtHttp;
 import com.termux.BuildConfig;
 import com.termux.shared.termux.TermuxConstants;
 import com.termux.zerocore.http.HTTPIP;
@@ -21,6 +18,7 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.Locale;
+import java.util.Map;
 
 public final class X11ReleaseInstaller {
 
@@ -56,12 +54,10 @@ public final class X11ReleaseInstaller {
                     callback.onFailed("发布版本里没有 APK");
                     return;
                 }
-                OkGo.<File>get(apkUrl)
-                    .headers("User-Agent", USER_AGENT)
-                    .execute(new FileCallback(cacheDir(context).getAbsolutePath(), "termux-x11.apk") {
+                ZtHttp.getFile(apkUrl, Map.of("User-Agent", USER_AGENT),
+                    new File(cacheDir(context), "termux-x11.apk"), new ZtHttp.FileResult() {
                         @Override
-                        public void onSuccess(Response<File> response) {
-                            final File apk = response.body();
+                        public void onSuccess(final File apk) {
                             if (apk == null || !apk.exists() || apk.length() == 0) {
                                 callback.onFailed("下载的安装包为空");
                                 return;
@@ -84,8 +80,8 @@ public final class X11ReleaseInstaller {
                         }
 
                         @Override
-                        public void onError(Response<File> response) {
-                            callback.onFailed(describe(response));
+                        public void onError(Throwable error) {
+                            callback.onFailed(describe(error));
                         }
                     });
             }
@@ -116,17 +112,17 @@ public final class X11ReleaseInstaller {
     }
 
     private static void fetchAssets(final AssetsCallback callback) {
-        OkGo.<String>get(HTTPIP.X11_RELEASE_API)
-            .headers("User-Agent", USER_AGENT)
-            .headers("Accept", "application/vnd.github+json")
-            .headers("X-GitHub-Api-Version", "2022-11-28")
-            .execute(new StringCallback() {
+        ZtHttp.getString(HTTPIP.X11_RELEASE_API,
+            Map.of("User-Agent", USER_AGENT,
+                "Accept", "application/vnd.github+json",
+                "X-GitHub-Api-Version", "2022-11-28"),
+            new ZtHttp.StringResult() {
                 @Override
-                public void onSuccess(Response<String> response) {
+                public void onSuccess(String body) {
                     String apkUrl = null;
                     String loaderUrl = null;
                     try {
-                        JsonObject root = JsonParser.parseString(response.body()).getAsJsonObject();
+                        JsonObject root = JsonParser.parseString(body).getAsJsonObject();
                         JsonArray list = root.getAsJsonArray("assets");
                         for (JsonElement element : list) {
                             JsonObject asset = element.getAsJsonObject();
@@ -146,19 +142,18 @@ public final class X11ReleaseInstaller {
                 }
 
                 @Override
-                public void onError(Response<String> response) {
-                    callback.onFailed(describe(response));
+                public void onError(Throwable error) {
+                    callback.onFailed(describe(error));
                 }
             });
     }
 
     private static void fetchLoader(final Context context, String url, final LoaderCallback callback) {
-        OkGo.<File>get(url)
-            .headers("User-Agent", USER_AGENT)
-            .execute(new FileCallback(cacheDir(context).getAbsolutePath(), LOADER_NAME) {
+        ZtHttp.getFile(url, Map.of("User-Agent", USER_AGENT),
+            new File(cacheDir(context), LOADER_NAME), new ZtHttp.FileResult() {
                 @Override
-                public void onSuccess(Response<File> response) {
-                    if (installLoader(response.body())) {
+                public void onSuccess(File downloaded) {
+                    if (installLoader(downloaded)) {
                         callback.onDone();
                     } else {
                         callback.onFailed("写入 loader 失败");
@@ -202,8 +197,7 @@ public final class X11ReleaseInstaller {
         return dir;
     }
 
-    private static String describe(Response<?> response) {
-        Throwable t = response.getException();
-        return "下载失败" + (t == null ? "" : ": " + t.getMessage());
+    private static String describe(Throwable error) {
+        return "下载失败" + (error == null ? "" : ": " + error.getMessage());
     }
 }
