@@ -161,8 +161,8 @@ public final class X11ReleaseInstaller {
                 }
 
                 @Override
-                public void onError(Response<File> response) {
-                    callback.onFailed(describe(response));
+                public void onError(Throwable error) {
+                    callback.onFailed(describe(error));
                 }
             });
     }
