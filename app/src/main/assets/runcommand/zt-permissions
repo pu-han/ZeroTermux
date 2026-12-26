@@ -1,0 +1,99 @@
+#!/data/data/com.termux/files/usr/bin/sh
+PKG="com.termux"
+
+usage() {
+    cat <<'EOF'
+zt-permissions - 查看权限状态并打开系统权限设置
+
+用法:
+  zt-permissions              查看权限状态（尽力读取系统记录）
+  zt-permissions status       同上
+  zt-permissions open         打开系统应用管理页（ZeroTermux 应用信息）
+  zt-permissions permissions  打开系统权限页（无直达时打开应用信息，点「权限」）
+  zt-permissions files        所有文件访问（特殊权限设置页）
+  zt-permissions overlay      悬浮窗 / 显示在其他应用上层
+  zt-permissions install      安装未知应用
+  zt-permissions notifications 通知设置
+  zt-permissions alarm        精确闹钟
+  zt-permissions usage        使用情况访问
+  zt-permissions battery       忽略电池优化
+  zt-permissions write-settings 修改系统设置
+  zt-permissions dnd          勿扰模式访问
+  zt-permissions help         显示本帮助
+
+说明: 普通运行时权限（相机、短信、联系人、定位、媒体等）由各功能使用时
+就地弹窗申请，也可在系统应用管理页逐项开启；特殊权限没有弹窗，必须在
+对应系统设置页开启，开启后返回原功能即可继续。
+EOF
+}
+
+open_action() {
+    action="$1"
+    shift
+    if am start -a "$action" "$@" >/dev/null 2>&1; then
+        echo "已打开系统设置页: $action"
+    else
+        echo "无法直达该设置页，改为打开应用信息页，请在其中查找对应权限。"
+        am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d "package:$PKG" >/dev/null 2>&1 \
+            || echo "打开失败：请手动到 系统设置 → 应用 → ZeroTermux。"
+    fi
+}
+
+status() {
+    echo "ZeroTermux ($PKG) 权限状态"
+    echo "----------------------------------------"
+    out=$(dumpsys package "$PKG" 2>/dev/null | grep -E "android.permission.[A-Z_]+: granted=(true|false)" | sort -u)
+    if [ -n "$out" ]; then
+        echo "$out" | sed -E 's/^ +//; s/: granted=true/: 已开启/; s/: granted=false/: 未开启/'
+    else
+        echo "当前系统不允许终端读取完整权限记录。"
+        echo "请运行 zt-permissions permissions 在系统权限页查看，"
+        echo "或到 系统设置 → 应用 → ZeroTermux → 权限。"
+    fi
+    echo "----------------------------------------"
+    echo "特殊权限（无弹窗，运行对应子命令去系统页开启）:"
+    echo "  所有文件访问 zt-permissions files"
+    echo "  悬浮窗       zt-permissions overlay"
+    echo "  安装未知应用 zt-permissions install"
+    echo "  通知         zt-permissions notifications"
+    echo "  精确闹钟     zt-permissions alarm"
+    echo "  使用情况访问 zt-permissions usage"
+    echo "  忽略电池优化 zt-permissions battery"
+}
+
+case "${1:-status}" in
+    status) status ;;
+    open)
+        open_action android.settings.APPLICATION_DETAILS_SETTINGS -d "package:$PKG" ;;
+    permissions)
+        if am start -a android.intent.action.MANAGE_APP_PERMISSIONS \
+                --es android.intent.extra.PACKAGE_NAME "$PKG" >/dev/null 2>&1; then
+            echo "已打开系统权限页。"
+        else
+            open_action android.settings.APPLICATION_DETAILS_SETTINGS -d "package:$PKG"
+            echo "请在应用信息页点「权限」逐项开启。"
+        fi ;;
+    files)
+        open_action android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION -d "package:$PKG" ;;
+    overlay)
+        open_action android.settings.action.MANAGE_OVERLAY_PERMISSION -d "package:$PKG" ;;
+    install)
+        open_action android.settings.MANAGE_UNKNOWN_APP_SOURCES -d "package:$PKG" ;;
+    notifications)
+        open_action android.settings.APP_NOTIFICATION_SETTINGS --es app_package "$PKG" ;;
+    alarm)
+        open_action android.settings.REQUEST_SCHEDULE_EXACT_ALARM -d "package:$PKG" ;;
+    usage)
+        open_action android.settings.USAGE_ACCESS_SETTINGS ;;
+    battery)
+        open_action android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS -d "package:$PKG" ;;
+    write-settings)
+        open_action android.settings.action.MANAGE_WRITE_SETTINGS -d "package:$PKG" ;;
+    dnd)
+        open_action android.settings.NOTIFICATION_POLICY_ACCESS_SETTINGS ;;
+    help|-h|--help) usage ;;
+    *)
+        echo "未知子命令: $1" >&2
+        usage >&2
+        exit 2 ;;
+esac

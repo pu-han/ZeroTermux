@@ -1,0 +1,46 @@
+buildscript {
+    // ZeroTermux add {@
+    ext.kotlin_version = '2.5.0'
+    // @}
+    repositories {
+        // Optional pre-fetched local Maven mirror (used when Java cannot reach the network;
+        // populated by curl from the official repositories below). Skipped if absent.
+        if (new File('../../zerotermux-upgrade/toolchain/local-maven').exists()) {
+            maven { url = new File('../../zerotermux-upgrade/toolchain/local-maven').toURI() }
+        }
+        mavenCentral()
+        google()
+        // ZeroTermux add {@
+        maven { url 'https://jitpack.io' }
+        // @}
+
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:9.5.3"
+        // ZeroTermux add {@
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        // @}
+
+    }
+}
+
+allprojects {
+    repositories {
+        // Optional pre-fetched local Maven mirror (used when Java cannot reach the network;
+        // populated by curl from the official repositories below). Skipped if absent.
+        if (new File('../../zerotermux-upgrade/toolchain/local-maven').exists()) {
+            maven { url = new File('../../zerotermux-upgrade/toolchain/local-maven').toURI() }
+        }
+        google()
+        mavenCentral()
+        maven { url "https://jitpack.io" }
+        // ZeroTermux add {@
+        // @}
+    }
+}
+
+// ZeroTermux add {@
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+// @}

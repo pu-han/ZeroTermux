@@ -1,0 +1,105 @@
+apply plugin: 'com.android.library'
+apply plugin: 'maven-publish'
+
+android {
+    namespace = "com.termux.shared"
+
+    compileSdkVersion project.properties.compileSdkVersion.toInteger()
+    compileSdkMinor = 2
+    buildToolsVersion "37.0.0"
+    ndkVersion = System.getenv("JITPACK_NDK_VERSION") ?: project.properties.ndkVersion
+
+    dependencies {
+        implementation libs.androidx.appcompat.appcompat
+        implementation libs.androidx.annotation.annotation
+        implementation libs.androidx.core.core
+        implementation libs.com.google.android.material.material
+        implementation libs.com.google.guava.guava
+        implementation libs.io.noties.markwon.core
+        implementation libs.io.noties.markwon.ext.strikethrough
+        implementation libs.io.noties.markwon.linkify
+        implementation libs.io.noties.markwon.recycler
+        implementation libs.org.lsposed.hiddenapibypass
+
+        implementation libs.androidx.window.window
+
+        // Do not increment version higher than 2.5 or there
+        // will be runtime exceptions on android < 8
+        // due to missing classes like java.nio.file.Path.
+        implementation libs.commons.io.commons.io
+
+        implementation project(":terminal-view")
+
+        implementation libs.com.termux.termux.am.library
+    }
+
+    defaultConfig {
+        compileSdkVersion project.properties.compileSdkVersion.toInteger()
+        minSdkVersion project.properties.minSdkVersion.toInteger()
+        targetSdkVersion project.properties.targetSdkVersion.toInteger()
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+        externalNativeBuild {
+            ndkBuild {
+                cppFlags ''
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        // Flag to enable support for the new language APIs
+        coreLibraryDesugaringEnabled true
+
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    externalNativeBuild {
+        ndkBuild {
+            path file('src/main/cpp/Android.mk')
+        }
+    }
+
+    publishing {
+        multipleVariants {
+            withSourcesJar()
+            withJavadocJar()
+            allVariants()
+        }
+    }
+}
+
+dependencies {
+    testImplementation "junit:junit:4.13.2"
+    androidTestImplementation libs.androidx.test.ext.junit
+    coreLibraryDesugaring libs.com.android.tools.desugar.jdk.libs
+}
+
+task sourceJar(type: Jar) {
+    from android.sourceSets.main.java.srcDirs
+    archiveClassifier = "sources"
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            // Creates a Maven publication called "release".
+            release(MavenPublication) {
+                from components.default
+                groupId = 'com.termux'
+                artifactId = 'termux-shared'
+                version = '0.118.3.58'
+                artifact(sourceJar)
+            }
+        }
+    }
+}

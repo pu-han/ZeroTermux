@@ -1,0 +1,384 @@
+plugins {
+    id "com.android.application"
+
+}
+// ZeroTermux add {@
+// AGP 9 built-in Kotlin
+// @}
+ext {
+    // The packageVariant defines the bootstrap variant that will be included in the app APK.
+    // This must be supported by com.termux.shared.termux.TermuxBootstrap.PackageVariant or app will
+    // crash at startup.
+    // Bootstrap of a different variant must not be manually installed by the user after app installation
+    // by replacing $PREFIX since app code is dependant on the variant used to build the APK.
+    // Currently supported values are: [ "apt-android-7" "apt-android-5" ]
+    packageVariant = System.getenv("TERMUX_PACKAGE_VARIANT") ?: "apt-android-7" // Default: "apt-android-7"
+}
+
+android {
+    namespace "com.termux"
+
+    compileSdkVersion project.properties.compileSdkVersion.toInteger()
+    compileSdkMinor = 2
+    buildToolsVersion "37.0.0"
+    ndkVersion = System.getenv("JITPACK_NDK_VERSION") ?: project.properties.ndkVersion
+    def appVersionName = System.getenv("TERMUX_APP_VERSION_NAME") ?: ""
+    def apkVersionTag = System.getenv("TERMUX_APK_VERSION_TAG") ?: ""
+    dependencies {
+        implementation libs.androidx.annotation.annotation
+        implementation libs.androidx.core.core
+    implementation libs.androidx.localbroadcastmanager.localbroadcastmanager
+    implementation libs.androidx.documentfile.documentfile
+        implementation libs.androidx.drawerlayout.drawerlayout
+        implementation libs.androidx.preference.preference
+        implementation libs.androidx.viewpager.viewpager
+        implementation libs.com.google.android.material.material
+        implementation libs.com.google.guava.guava
+        implementation libs.io.noties.markwon.core
+        implementation libs.io.noties.markwon.ext.strikethrough
+        implementation libs.io.noties.markwon.ext.tables
+        implementation libs.io.noties.markwon.linkify
+        implementation libs.io.noties.markwon.recycler
+        
+        implementation project(":terminal-view")
+        implementation project(":termux-shared")
+        //ZeroTermux {@
+        // Explicit local libraries only. The old fileTree swallowed every
+        // jar/aar dropped into libs/ (supply-chain surface, dead libs kept
+        // shipping). Zero-reference jars removed: FHttpServer, commons-codec,
+        // commons-logging, commons-net, jlan, log4j, slf4j-log4j12.
+        implementation files('libs/avnc.aar')
+        implementation files('libs/qrcodecore.aar')
+        implementation files('libs/termux-x11.aar')
+        implementation files('libs/xh_lib.aar')
+        implementation files('libs/z_file.aar')
+        implementation files('libs/zxing.aar')
+        compileOnly files('libs/stub.aar')
+        implementation libs.androidx.databinding.databinding.runtime
+        implementation libs.androidx.databinding.viewbinding
+        implementation libs.commons.io.commons.io
+        implementation libs.org.jetbrains.kotlinx.coroutines.core
+        implementation libs.org.jetbrains.kotlinx.coroutines.android
+        // fastandrutils removed: only FUtils.init() was called, nothing used it
+        implementation libs.com.google.code.gson.gson
+        // profileinstaller removed: no baseline profile shipped, provider was idle
+        //网络框架
+        implementation libs.com.lzy.net.okgo
+        //switch Btn
+        implementation libs.com.github.iielse.switchbutton
+
+        implementation libs.com.github.getactivity.xxpermissions
+
+        // aria removed: only Aria.init() was called, no download API used anywhere
+        
+        // The core module that provides APIs to a shell
+        implementation libs.com.github.topjohnwu.libsu.core
+        // Optional: APIs for creating root services. Depends on ":core"
+        // libsu service/nio removed: only core Shell APIs are used
+        implementation libs.com.scottyab.rootbeer.lib
+        //OTG0
+        implementation libs.me.jahnen.libaums
+        // libaums-httpserver removed: zero references (dragged androidasync + dynamic versions)
+        // libaums-storageprovider vendored in-tree (receiver-flag fix), see com.github.mjdev.libaums
+        //webview框架
+                        //颜色取色器
+        implementation libs.com.github.rtugeek.colorseekbar
+        //图片/视频选择器
+        // imagepicker removed: system Photo Picker
+        //滑动器
+        implementation project(':smart-swipe')
+//compat for android support library
+                //glide
+        implementation libs.com.github.bumptech.glide.glide
+                //状态栏
+        //https://github.com/gyf-dev/ImmersionBar
+        implementation libs.com.geyifeng.immersionbar.immersionbar
+        // 线性背景
+        implementation libs.com.googlecode.plist.dd.plist
+        implementation libs.com.tananaev.adblib
+        // jcifs removed: zero imports (SMB1/NTLM legacy stack)
+        implementation libs.commons.fileupload.commons.fileupload
+        implementation libs.org.nanohttpd.nanohttpd
+        implementation libs.org.nanohttpd.nanohttpd.websocket
+        // servlet-api is compileOnly: fileupload's Servlet classes reference
+        // it in signatures, but it is never loaded at runtime or packaged.
+        compileOnly group: 'javax.servlet', name: 'servlet-api', version: '2.5'
+        implementation files('libs/un7zip-1.7.1.aar')
+
+        //ZFlie
+        implementation libs.androidx.swiperefreshlayout.swiperefreshlayout
+
+        //Avnc
+        implementation libs.androidx.lifecycle.lifecycle.viewmodel.ktx
+        // 二维码
+        implementation libs.com.google.zxing.core
+        // deepseek
+        implementation libs.com.squareup.okhttp3.okhttp
+
+        implementation libs.com.mallotec.reb.plugin.locale
+
+        // jsoup removed: zero imports in the whole source tree
+        // @}
+    }
+
+    defaultConfig {
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += ["room.schemaLocation": "$projectDir/schemas"]
+            }
+        }
+        minSdkVersion project.properties.minSdkVersion.toInteger()
+        targetSdkVersion project.properties.targetSdkVersion.toInteger()
+        // ZeroTermux modify {@
+        versionCode 130
+        versionName "0.120.7"
+        // @}
+        if (appVersionName) versionName = appVersionName
+        validateVersionName(versionName)
+
+        buildConfigField "String", "TERMUX_PACKAGE_VARIANT", "\"" + project.ext.packageVariant + "\""
+        // Used by TermuxApplication class
+
+        manifestPlaceholders.TERMUX_PACKAGE_NAME = "com.termux"
+        manifestPlaceholders.TERMUX_APP_NAME = "Termux"
+        manifestPlaceholders.TERMUX_API_APP_NAME = "Termux:API"
+        manifestPlaceholders.TERMUX_BOOT_APP_NAME = "Termux:Boot"
+        manifestPlaceholders.TERMUX_FLOAT_APP_NAME = "Termux:Float"
+        manifestPlaceholders.TERMUX_STYLING_APP_NAME = "Termux:Styling"
+        manifestPlaceholders.TERMUX_TASKER_APP_NAME = "Termux:Tasker"
+        manifestPlaceholders.TERMUX_WIDGET_APP_NAME = "Termux:Widget"
+
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+        externalNativeBuild {
+            ndkBuild {
+                cFlags "-std=c11", "-Wall", "-Wextra", "-Werror", "-Os", "-fno-stack-protector", "-Wl,--gc-sections"
+            }
+        }
+    }
+
+    // ZeroTermux add {@
+    // 通过 -Darch={arm|arm64|x86|x86_64|all} 控制构建架构，默认all生成通用APK
+
+    // arm64-v8a only via defaultConfig.ndk.abiFilters (splits removed, AGP 9)
+    // 添加 Kotlin 编译选项
+    kotlin {
+        compilerOptions {
+            jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+        }
+    }
+    buildFeatures {
+        dataBinding false
+        buildConfig true
+    }
+    // @}
+
+
+    // ZeroTermux modify {@
+    signingConfigs {
+        release {
+            def ksPath = System.getenv("ZEROTERMUX_KEYSTORE")
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword System.getenv("ZEROTERMUX_STORE_PASSWORD")
+                keyAlias System.getenv("ZEROTERMUX_KEY_ALIAS")
+                keyPassword System.getenv("ZEROTERMUX_KEY_PASSWORD")
+            }
+        }
+    }
+    // @}
+
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources false // Reproducible builds
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (System.getenv("ZEROTERMUX_KEYSTORE")) signingConfig signingConfigs.release
+        }
+
+        debug {
+        }
+    }
+
+    compileOptions {
+        // Flag to enable support for the new language APIs
+        coreLibraryDesugaringEnabled true
+        // ZeroTermux modify {@
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        // @}
+    }
+
+    externalNativeBuild {
+        ndkBuild {
+            path "src/main/cpp/Android.mk"
+        }
+    }
+
+    lint {
+        disable 'ProtectedPermissions'
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all {
+                // Offline Robolectric: use pre-fetched android-all if present
+                def roboDir = new File(rootDir, '../../zerotermux-upgrade/toolchain/local-maven/org/robolectric/android-all-instrumented/17-robolectric-16653203-i7')
+                if (roboDir.exists()) {
+                    systemProperty 'robolectric.offline', 'true'
+                    systemProperty 'robolectric.dependency.dir', roboDir.absolutePath
+                }
+            }
+        }
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+        //ZeroTermux add {@
+        // 排除重复的 META-INF 文件
+        resources.excludes += 'META-INF/DEPENDENCIES'
+        resources.excludes += 'META-INF/NOTICE'
+        resources.excludes += 'META-INF/LICENSE'
+        resources.excludes += 'META-INF/LICENSE.txt'
+        resources.excludes += 'META-INF/NOTICE.txt'
+        resources.excludes += 'META-INF/INDEX.LIST'
+        resources.excludes += 'META-INF/io.netty.versions.properties'
+        resources.excludes += 'META-INF/services/javax.annotation.processing.Processor'
+        // @}
+    }
+
+
+}
+
+dependencies {
+    testImplementation libs.junit.junit
+    testImplementation libs.org.robolectric.robolectric
+    // ZeroTermux delete {@
+    //
+    // ZeroTermux add {@
+    // 语法编辑器
+    coreLibraryDesugaring libs.com.android.tools.desugar.jdk.libs
+    implementation libs.io.github.rosemoe.editor
+    implementation libs.io.github.rosemoe.language.textmate
+
+    implementation libs.androidx.cardview.cardview
+    implementation libs.androidx.appcompat.appcompat
+    implementation libs.androidx.constraintlayout.constraintlayout
+    implementation files('libs/ftplet-api-1.1.1.jar')
+    implementation files('libs/ftpserver-core-1.1.1-edited.jar')
+    // log4j 1.2.17 (EOL, known deserialization CVEs) + slf4j-log4j12 removed;
+    // ftpserver/mina only need an slf4j binding, slf4j-simple is enough.
+    implementation files('libs/mina-core-2.0.16.jar')
+    implementation libs.org.slf4j.slf4j.api
+    implementation libs.org.slf4j.slf4j.simple
+    implementation libs.androidx.room.room.runtime
+    // Room 2.6.1 的注解处理走 Java
+    annotationProcessor libs.androidx.room.room.compiler
+    implementation libs.androidx.room.room.ktx
+        // @}
+}
+
+task versionName {
+    doLast {
+        print android.defaultConfig.versionName
+    }
+}
+
+def validateVersionName(String versionName) {
+    def semver = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/
+    if (!java.util.regex.Pattern.matches(semver, versionName)) {
+        throw new GradleException("The versionName '" + versionName + "' is not a valid semantic version 'major.minor.patch(-prerelease)(+buildmetadata)'.")
+    }
+}
+
+
+
+
+
+def downloadBootstrap(String arch, String expectedChecksum, String version) {
+    def digest = java.security.MessageDigest.getInstance("SHA-256")
+
+    def localUrl = "src/main/cpp/bootstrap-" + arch + ".zip"
+    def file = new File(projectDir, localUrl)
+    if (file.exists()) {
+        def buffer = new byte[8192]
+        def input = new FileInputStream(file)
+        while (true) {
+            def readBytes = input.read(buffer)
+            if (readBytes < 0) break
+            digest.update(buffer, 0, readBytes)
+        }
+        def checksum = new BigInteger(1, digest.digest()).toString(16)
+        while (checksum.length() < 64) {
+            checksum = "0" + checksum
+        }
+        if (checksum == expectedChecksum) {
+            return
+        } else {
+            logger.quiet("Deleting old local file with wrong hash: " + localUrl + ": expected: " + expectedChecksum + ", actual: " + checksum)
+            file.delete()
+        }
+    }
+
+    def remoteUrl = "https://github.com/termux/termux-packages/releases/download/bootstrap-" + version + "/bootstrap-" + arch + ".zip"
+    logger.quiet("Downloading " + remoteUrl + " ...")
+
+    file.parentFile.mkdirs()
+    def out = new BufferedOutputStream(new FileOutputStream(file))
+
+    def connection = new URL(remoteUrl).openConnection()
+    connection.setInstanceFollowRedirects(true)
+    def digestStream = new java.security.DigestInputStream(connection.inputStream, digest)
+    out << digestStream
+    out.close()
+
+    def checksum = new BigInteger(1, digest.digest()).toString(16)
+    while (checksum.length() < 64) {
+        checksum = "0" + checksum
+    }
+    if (checksum != expectedChecksum) {
+        file.delete()
+        throw new GradleException("Wrong checksum for " + remoteUrl + ": expected: " + expectedChecksum + ", actual: " + checksum)
+    }
+}
+
+clean {
+    doLast {
+        def tree = fileTree(new File(projectDir, 'src/main/cpp'))
+        tree.include 'bootstrap-*.zip'
+        tree.each { it.delete() }
+    }
+}
+
+task downloadBootstraps() {
+    // ZeroTermux modify{@
+    doLast {
+        def version = "2026.08.02-r1+apt.android-7"
+        downloadBootstrap("aarch64", "90a352db1c79aa5b6773003553d52c71da68cbe3eca2d277d0c5683d5163e658", version)
+    }
+    // @}
+}
+
+// AGP 9: applicationVariants removed; hook bootstrap download into compile/native tasks
+tasks.configureEach { task ->
+    if ((task.name.startsWith('compile') && task.name.endsWith('JavaWithJavac')) ||
+        task.name.startsWith('externalNativeBuild')) {
+        task.dependsOn(downloadBootstraps)
+    }
+}
+
+// Pin transitive dynamic versions (libaums-httpserver declares nanohttpd:2.+ /
+// androidasync:2.+) for reproducible builds; nanohttpd 2.3.1 is its last release,
+// androidasync stays on the 2.x line libaums was built against.
+configurations.configureEach {
+    resolutionStrategy {
+        force 'org.nanohttpd:nanohttpd:2.3.1',
+              'com.koushikdutta.async:androidasync:2.2.1'
+    }
+}
+

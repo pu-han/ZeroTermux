@@ -1,0 +1,1468 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE resources [<!ENTITY TERMUX_PACKAGE_NAME "com.termux"><!ENTITY TERMUX_APP_NAME "ZeroTermux"><!ENTITY TERMUX_API_APP_NAME "Termux:API"><!ENTITY TERMUX_BOOT_APP_NAME "Termux:Boot"><!ENTITY TERMUX_FLOAT_APP_NAME "Termux:Float"><!ENTITY TERMUX_STYLING_APP_NAME "Termux:Styling"><!ENTITY TERMUX_TASKER_APP_NAME "Termux:Tasker"><!ENTITY TERMUX_WIDGET_APP_NAME "Termux:Widget"><!ENTITY TERMUX_PROPERTIES_PRIMARY_PATH_SHORT "~/.termux/termux.properties">]>
+
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="application_name">&TERMUX_APP_NAME;</string>
+    <string name="shared_user_label">ZeroTermux 用户</string>
+
+    <string name="app_name">ZeroTermux</string>
+
+    <!-- Termux RUN_COMMAND permission -->
+    <string name="permission_run_command_label">运行命令 &TERMUX_APP_NAME; 环境</string>
+    <string name="permission_run_command_description">内执行任意命令 &TERMUX_APP_NAME; 环境</string>
+
+
+    <!-- Termux Bootstrap Packages Installation -->
+    <string name="bootstrap_installer_body">安装引导程序包…</string>
+    <string name="bootstrap_error_title">无法安装引导程序</string>
+    <string name="bootstrap_error_body">&TERMUX_APP_NAME;无法安装引导程序包。</string>
+    <string name="bootstrap_error_abort">中止</string>
+    <string name="bootstrap_error_try_again">重试</string>
+    <string name="bootstrap_error_not_primary_user_message">&TERMUX_APP_NAME; 只能以主用户身份运行。\n编译的 Bootstrap 二进制文件 &TERMUX_APP_NAME;
+        有硬编码 $PREFIX 路径，不能安装在任何路径下 %1$s.</string>
+
+
+    <!-- Terminal Sidebar and Shortcuts -->
+    <string name="action_new_session">新会话</string>
+    <string name="action_new_session_failsafe">故障安全</string>
+    <string name="action_repair_mode">维修模式</string>
+    <string name="title_max_terminals_reached">达到最大终端</string>
+    <string name="msg_max_terminals_reached">在创建新的之前关闭现有的,如果在备份或恢复当中请忽略。</string>
+
+    <string name="title_rename_session">设置会话名称</string>
+    <string name="action_rename_session_confirm">设置</string>
+    <string name="title_create_named_session">新命名的会话</string>
+    <string name="action_create_named_session_confirm">创建</string>
+
+    <string name="action_toggle_soft_keyboard">键盘</string>
+
+    <string name="msg_enabling_terminal_toolbar">启用终端工具栏</string>
+    <string name="msg_disabling_terminal_toolbar">禁用终端工具栏</string>
+
+
+    <!-- Terminal Popup -->
+    <string name="action_select_url">选择网址</string>
+    <string name="title_select_url_dialog">点击网址复制或长按打开</string>
+    <string name="title_select_url_none_found">在终端中找不到 URL。</string>
+    <string name="msg_select_url_copied_to_clipboard">网址已复制到剪贴板</string>
+
+    <string name="action_share_transcript">分享终端内容</string>
+    <string name="title_share_transcript">终端转录本</string>
+    <string name="title_share_transcript_with">将成绩单发送至：</string>
+
+    <string name="action_autofill_password">自动填充密码</string>
+
+    <string name="action_reset_terminal">重启</string>
+    <string name="msg_terminal_reset">终端复位</string>
+
+    <string name="action_kill_process">关闭当前终端 (%d)</string>
+    <string name="title_confirm_kill_process">你确定杀死该会话?</string>
+
+    <string name="action_style_terminal">样式</string>
+    <string name="action_toggle_keep_screen_on">保持屏幕开启</string>
+    <string name="action_open_help">帮助</string>
+    <string name="action_open_settings">设置</string>
+
+    <string name="action_report_issue">报告问题</string>
+    <string name="msg_generating_report">生成报告</string>
+
+    <string name="error_styling_not_installed">这个 &TERMUX_STYLING_APP_NAME; 未安装插件应用程序.</string>
+    <string name="action_styling_install">安装</string>
+
+
+    <!-- Termux Notifications -->
+    <string name="notification_action_exit">退出</string>
+    <string name="notification_action_wake_lock">获取唤醒锁</string>
+    <string name="notification_action_wake_unlock">释放唤醒锁</string>
+
+
+    <!-- Termux RunCommandService -->
+    <string name="error_run_command_service_invalid_intent_action">对 RunCommandService 的无效意图操作： `%1$s`</string>
+    <string name="error_run_command_service_mandatory_extra_missing">RunCommandService 缺少必要的额外内容： \"%1$s\"</string>
+    <string name="error_run_command_service_api_help">访问 %1$s 有关 RUN_COMMAND 意图用法的更多信息。</string>
+
+
+    <!-- Termux Execution Commands -->
+
+
+    <!-- Termux Report And ShareUtils -->
+    <string name="action_copy">复制</string>
+    <string name="action_share">分享</string>
+
+    <string name="title_share_with">共同分享</string>
+    <string name="title_report_text">报告文本</string>
+
+
+    <!-- Termux File Receiver -->
+
+
+    <!-- Miscellaneous -->
+    <string name="error_allow_external_apps_ungranted">%1$s requires `allow-external-apps`
+        property to be set to `true` in `%2$s` file.</string>
+
+
+    <!-- Termux Settings -->
+    <string name="title_activity_termux_settings">&TERMUX_APP_NAME; 设置</string>
+
+    <!-- Termux App Preferences -->
+    <string name="termux_preferences_title">&TERMUX_APP_NAME;</string>
+    <string name="termux_preferences_summary">配置文件在 &TERMUX_APP_NAME; app</string>
+
+    <!-- Debugging Preferences -->
+    <string name="termux_debugging_preferences_title">调试</string>
+    <string name="termux_debugging_preferences_summary">调试首选项</string>
+
+    <!-- Logging Category -->
+    <string name="termux_logging_header">日志记录</string>
+
+    <!-- Log Level -->
+    <string name="termux_log_level_title">日志等级</string>
+
+    <!-- Terminal View Key Logging -->
+    <string name="termux_terminal_view_key_logging_enabled_title">终端视图键记录</string>
+    <string name="termux_terminal_view_key_logging_enabled_off">日志将没有终端视图键的条目。 （默认）</string>
+    <string name="termux_terminal_view_key_logging_enabled_on">Logcat 日志将包含终端视图键的条目。这些非常冗长，在正常情况下应该禁用，否则会导致性能问题。</string>
+
+    <!-- Plugin Error Notifications -->
+    <string name="termux_plugin_error_notifications_enabled_title">插件错误通知</string>
+    <string name="termux_plugin_error_notifications_enabled_off">禁用插件错误的闪烁和通知。</string>
+    <string name="termux_plugin_error_notifications_enabled_on">显示插件错误的闪烁和通知。 （默认）</string>
+
+    <!-- Crash Report Notifications -->
+    <string name="termux_crash_report_notifications_enabled_title">崩溃报告通知</string>
+    <string name="termux_crash_report_notifications_enabled_off">禁用崩溃报告的通知。</string>
+    <string name="termux_crash_report_notifications_enabled_on">显示崩溃报告的通知。 （默认）</string>
+
+
+    <!-- Terminal IO Preferences -->
+    <string name="termux_terminal_io_preferences_title">终端输入/输出</string>
+    <string name="termux_terminal_io_preferences_summary">终端 I/O 的首选项</string>
+
+    <!-- Keyboard Category -->
+    <string name="termux_keyboard_header">键盘</string>
+
+    <!-- Soft Keyboard -->
+    <string name="termux_soft_keyboard_enabled_title">软键盘已启用</string>
+    <string name="termux_soft_keyboard_enabled_off">软键盘将被禁用。</string>
+    <string name="termux_soft_keyboard_enabled_on">软键盘将被启用。（默认）</string>
+
+    <!-- Soft Keyboard Only If No Hardware-->
+    <string name="termux_soft_keyboard_enabled_only_if_no_hardware_title">无硬件时仅软键盘</string>
+    <string name="termux_soft_keyboard_enabled_only_if_no_hardware_off">即使连接了硬件键盘，也将启用软键盘。 （默认）</string>
+    <string name="termux_soft_keyboard_enabled_only_if_no_hardware_on">只有在没有连接硬件键盘时才会启用软键盘。</string>
+
+
+    <!-- Termux Tasker App Preferences -->
+    <string name="termux_tasker_preferences_title">&TERMUX_TASKER_APP_NAME;</string>
+    <string name="termux_tasker_preferences_summary">配置文件在 &TERMUX_TASKER_APP_NAME; app</string>
+    <string name="action_autofill_username">Autofill username</string>
+    <string name="error_termux_service_start_failed_general">Failed to start TermuxService. Check logcat for exception message.</string>
+    <string name="error_termux_service_start_failed_bg">Failed to start TermuxService while app is in background due to android bg restrictions.</string>
+
+
+    <!-- About Preference -->
+    <string name="about_preference_title">关于</string>
+
+    <!-- Donate Preference -->
+    <string name="donate_preference_title">捐赠</string>
+    <string name="切换源">切换源</string>
+    <string name="容器切换">容器切换</string>
+    <string name="备份恢复">备份/恢复</string>
+    <string name="QEMU">QEMU</string>
+    <string name="命令定义">命令定义</string>
+    <string name="短信通话">短信/通话</string>
+    <string name="打开目录">打开目录</string>
+    <string name="开机启动">开机启动(关)</string>
+    <string name="开机启动开">开机启动(开)</string>
+    <string name="MOE全能">MOE全能</string>
+    <string name="清华源">清华源</string>
+    <string name="北京源">北京源</string>
+    <string name="官方源">官方源</string>
+    <string name="警告">警告</string>
+    <string name="该操作会覆盖您的文件记录">该操作会覆盖您的文件记录,是否继续?</string>
+    <string name="确定">确定</string>
+    <string name="删除">删除</string>
+    <string name="切换">切换</string>
+    <string name="删除完成_需要重进才能刷新">请选择菜单功能</string>
+    <string name="备份">备份</string>
+    <string name="恢复">恢复</string>
+    <string name="设置">设置</string>
+    <string name="有任务正在进行">有任务正在进行</string>
+    <string name="有任务进行中">有任务进行中</string>
+    <string name="按钮一开始启动您的备份">开始启动您的备份</string>
+    <string name="开始备份">开始备份</string>
+    <string name="你没有SD卡权限">你没有SD卡权限</string>
+    <string name="默认备份">默认备份</string>
+    <string name="强制备份">强制备份</string>
+    <string name="没有找到目录">没有找到目录</string>
+    <string name="这块直接输入回车即可">echo "这块直接输入回车即可" \n</string>
+    <string name="开始">开始</string>
+    <string name="不要说备份着闪退之类的">不要说备份着闪退之类的</string>
+    <string name="备份完成">备份完成</string>
+    <string name="已成功备份已成功备份">已成功备份已成功备份</string>
+    <string name="我知道了">我知道了</string>
+    <string name="开始检测备份环境">开始检测备份环境</string>
+    <string name="备份环境监测完成">备份环境监测完成</string>
+    <string name="开始检测是否有sd卡软链接">开始检测是否有sd卡软链接</string>
+    <string name="没有找到storage目录">没有找到storage目录</string>
+    <string name="已检测到软连接">已检测到软连接</string>
+    <string name="秒后开始备份">秒后开始备份</string>
+    <string name="没有SD卡权限">没有可恢复文件!</string>
+    <string name="恢复方式">恢复方式</string>
+    <string name="请输入系统名称">请输入系统名称</string>
+    <string name="请稍等此过程禁止切屏">请稍等此过程禁止切屏</string>
+    <string name="正在搜索多系统">正在搜索多系统</string>
+    <string name="危险">危险</string>
+    <string name="恢复设备数据会擦除掉之前所有的数据">恢复设备数据会擦除掉之前所有的数据</string>
+    <string name="我清楚我在做什么">我清楚我在做什么</string>
+    <string name="我在考虑考虑">我在考虑考虑</string>
+    <string name="确定开始">确定开始备份您的当前系统?</string>
+    <string name="提示">提示</string>
+    <string name="确定要恢复">确定要恢复并创建一个新容器系统?</string>
+    <string name="海的QEMU">海的QEMU</string>
+    <string name="当前为自动">当前为自动</string>
+    <string name="键盘">键盘</string>
+    <string name="文件名不能为空">文件名不能为空</string>
+    <string name="出错了">出错了</string>
+    <string name="添加一个命令">添加一个命令</string>
+    <string name="添加一个命令解释">添加一个命令解释</string>
+    <string name="请选择运行的架构">请选择运行的架构</string>
+    <string name="删除当前命令">删除当前命令</string>
+    <string name="修改当前命令">修改当前命令</string>
+    <string name="名称不能为空">名称不能为空</string>
+    <string name="命令不能为空">命令不能为空</string>
+    <string name="添加成功">添加成功</string>
+    <string name="请输入命令名称">请输入命令名称</string>
+    <string name="请输入您要添加的命令">请输入您要添加的命令</string>
+    <string name="自动回车">自动回车</string>
+    <string name="保存当前配置">保存当前配置</string>
+    <string name="好的">好的</string>
+    <string name="镜像运行结束">镜像运行结束</string>
+    <string name="您的命令出错了">您的命令出错了</string>
+    <string name="清空">清空</string>
+    <string name="已完成清空">已完成清空</string>
+    <string name="修改">修改</string>
+    <string name="已完成修改">已完成修改</string>
+    <string name="修改成功">修改成功</string>
+    <string name="请再试一次">请再试一次</string>
+    <string name="删除成功">删除成功</string>
+    <string name="切换成功">切换成功</string>
+    <string name="没有找到命令">没有找到命令</string>
+    <string name="命令出错">命令出错</string>
+    <string name="自动出错">自动出错</string>
+    <string name="会话">会话</string>
+    <string name="自动命令">帮助</string>
+    <string name="搜索文件">搜索文件</string>
+    <string name="再次输入您要搜索的文件">再次输入您要搜索的文件</string>
+    <string name="请输入您要查找的命令">请输入您要查找的命令</string>
+    <string name="恢复默认命令">恢复默认命令</string>
+    <string name="自定义方案">自定义方案</string>
+    <string name="导入导出命令">导入导出命令</string>
+    <string name="配置文件出错">配置文件出错</string>
+    <string name="导入">导入</string>
+    <string name="导出">导出</string>
+    <string name="已导入配置文件">已导入配置文件</string>
+    <string name="当前没有数据">当前没有数据</string>
+    <string name="保存成功">保存成功</string>
+    <string name="请选择一个配置文件">请选择一个配置文件</string>
+    <string name="当前目录下没有镜像文件">当前目录下没有镜像文件</string>
+    <string name="使用默认命令">使用默认命令</string>
+    <string name="当前目录下没有配置文件">当前目录下没有配置文件</string>
+    <string name="目录下有一个相同文件">目录下有一个相同文件</string>
+    <string name="保存文件">保存文件</string>
+    <string name="请输入保存的文件名">请输入保存的文件名</string>
+    <string name="安装短信读取工具">短信/通讯录工具</string>
+    <string name="该操作有风险">该操作有风险,您的手机可能会被攻击从而泄露你的短信与通讯录,是否继续安装?(您可以在不使用的情况下关闭短信敏感权限)</string>
+    <string name="您已安装工具">您已安装工具,无需重复安装.使用命令(短信:smsread、通讯录:readcontacts)</string>
+    <string name="您当前未安装">您当前未安装</string>
+    <string name="是否安装">是否安装?</string>
+    <string name="安装完成">安装完成,请输入(短信:smsread、通讯录:readcontacts)使用</string>
+    <string name="您已安装工具1">您已安装工具</string>
+    <string name="您未安装该插件">即将开始安装插件,是否继续?</string>
+    <string name="版本">版本</string>
+    <string name="开源地址">开源/鸣谢</string>
+    <string name="已打开开机启动命令">已打开开机启动命令,重启APP生效</string>
+    <string name="悬浮窗口">悬浮窗口</string>
+    <string name="notification_title">Termux:悬浮</string>
+    <string name="正在载入中">正在载入中,请稍后。</string>
+    <string name="字体选择">字体选择</string>
+    <string name="您一切选择的字体来源于互联网">您一切选择的字体来源于互联网</string>
+    <string name="没有在内部存储">没有在[内部存储/xinhao/font]找到任何字体文件</string>
+    <string name="Utermux默认字体">ZeroTermux默认字体</string>
+    <string name="Utermux中文字体">ZeroTermux中文字体</string>
+    <string name="创建文件错误">创建文件错误</string>
+    <string name="字体设置成功">字体设置成功</string>
+    <string name="如果进入终端没有任何显示">如果进入终端没有任何显示代表您的字体文件损坏,请重新设置字体</string>
+    <string name="字体设置">字体设置</string>
+    <string name="未连接">未连接</string>
+    <string name="连接">连接</string>
+    <string name="正在连接">正在连接</string>
+    <string name="协议">协议</string>
+
+
+    <string name="许可证">法律声明:\n
+
+
+
+
+        ZeroTermux 是根据 Termux 二次开发的一个非盈利性的软件\n\n部分版权归ZeroTermux所属\n\n对任何法律问题及风险不承担任何责任，没有任何商业目的\n\n\n
+        切勿使用到违法用途！\n
+        \n
+        请遵纪守法，做一个良好公民,\n
+        \n
+        ZeroTermux 的初心是让你更快的走进linux世界,为以后建设社会贡献一份精神,出一份力\n
+        \n
+
+        在使用一定程度之后,极力建议你过渡到官方termux[入门之后开始使用](推荐),\n
+        \n
+
+        毕竟ZT能帮你一时，却帮不了你一世!\n
+        \n
+
+
+        注意:【切换系统】功能当中的【删除功能可能会清空您的SD卡】\n
+        \n
+        请关闭sd卡授权在执行该【删除】功能\n
+        \n
+        如果由你的操作(不局限于【切换系统】的【删除功能】,这里说明的是ZeroTermux的所有功能)失误导致你的SD卡包括:\n
+        \n
+        照片\n
+        视频\n
+        音频\n
+        以及其它所有数据,由你(ZeroTermux(简称ZT)的个人使用用户)自己承担\n
+        \n
+
+
+        公共仓库下载来源不可控,不属于ZeroTermux所能控制的,全部来源于第三方仓库,ZeroTermux以及作者不会对第三方仓库来源的所有东西负责!\n
+\n
+        \n
+        如果第三方仓库有属于一切违法的活动/文件,由提供第三方仓库的作者承担任何法律责任!ZeroTermux以及作者不承担任何法律/其它责任!
+
+        \n
+        \n
+        授权许可:\n
+        \n
+
+        ZeroTermux所有功能只能用于个人学习交流使用，不得用于商业用途!以及非法用途!\n
+        \n
+        ZeroTermux所有功能只能用于个人学习交流使用，不得用于商业用途!以及非法用途!\n\n
+        ZeroTermux所有功能只能用于个人学习交流使用，不得用于商业用途!以及非法用途!\n\n
+
+        1.本软件(ZeroTermux)为开源软件,你可以自由分发、复制、更改,但请遵循GPL协议!\n\n
+        2.软件遵循GPL协议(http://www.opensource.org/licenses/gpl-2.0.php)\n\n
+        3.本软件(ZeroTermux)的所有功能均为学习交流使用,切勿商用,如用户(使用ZeroTermux用户)的意外操作、有意操作、无意操作等由用户承担!\n
+        4.本软件(ZeroTermux)由第一条例一样为免费学习交流使用，软件内涉及的图标以及字体均来源于互联网。\n
+         4.1.字体为Android默认字体,如使用其他字体请用户(使用ZeroTermux用户)承担所有风险以及法律责任。\n
+         4.2.图标使用为阿里巴巴ICO公用图库，使用该图标的原则是学习与交流,并非商用,如有侵权立即删除。\n
+        5.在本软件(ZeroTermux)内使用的的恢复包、数据包、zip包等都有使用风险，切全部都来源于互联网，请用户酌情使用,如有造成无法挽回的损失,请用户承担风险。\n
+        6.所有恢复包、数据包、模块包、zip包ZeroTermux不能控制其内容,如有包内侵权本软件作者不承担任何责任，均由恢复包、数据包、zip包制作者承担(tar.gz备份功能法律声明)。\n
+        7.感谢所有该项目所应用到功能的作者。\n
+        8.使用ZeroTermux会有直接或间接的损害你的设备,如有造成无法挽回的损失由用户承担,本软件以及作者不承担任何法律等责任\n
+
+
+    </string>
+    <string name="不同意">不同意</string>
+    <string name="同意">同意</string>
+    <string name="请认真阅读许可协议">请认真阅读许可协议以及责任划分</string>
+    <string name="雪花关">雪花(关)</string>
+    <string name="雪花开">雪花(开)</string>
+    <string name="全屏模式">全屏模式</string>
+    <string name="语言切换">语言切换</string>
+    <string name="中文">中文</string>
+    <string name="English">English</string>
+    <string name="Indonesian">印尼语</string>
+    <string name="取消">取消</string>
+
+
+
+    <string name="Zero功能">Zero功能</string>
+    <string name="ZeroTermux内置功能">ZeroTermux 脚本区域(长按打开作者地址)</string>
+    <string name="Nginx开关">Nginx开关</string>
+    <string name="WebStart开关">WebStart开关</string>
+    <string name="端口">端口</string>
+    <string name="路径">路径</string>
+    <string name="访问地址">访问地址</string>
+    <string name="原作者地址">原作者地址</string>
+    <string name="项目地址">项目地址</string>
+    <string name="开启成功">服务开启成功!</string>
+
+
+    <string name="软件开发">软件开发分类</string>
+    <string name="MyServer">MyServer</string>
+    <string name="Termux_ADB">Termux-ADB</string>
+    <string name="实验功能">实验功能</string>
+    <string name="ZeroTermux实验功能">ZeroTermux 实验功能</string>
+    <string name="网络ADB">网络ADB</string>
+    <string name="没有找到本机的ROOT权限">没有找到本机的ROOT权限,是否强制继续?</string>
+    <string name="运行完成">命令执行完成,请确保在Root下执行\n请使用:\n \n adb.exe connect</string>
+    <string name="网络ADBClose">关ADB</string>
+    <string name="关闭成功">ADB命令关闭成功</string>
+
+
+    <string name="欢迎来到windows模拟器页面">欢迎来到windows模拟器页面</string>
+    <string name="环境">环境</string>
+    <string name="qamu环境">qemu环境</string>
+    <string name="qamu环境开">[已安装]</string>
+    <string name="qamu环境关">[未安装]</string>
+    <string name="点击安装">点击安装</string>
+    <string name="显示环境">显示环境</string>
+    <string name="显示环境关">[未安装]</string>
+    <string name="ROOT运行">ROOT运行</string>
+    <string name="ROOT运行1">请在Termux输入tsu进入</string>
+    <string name="帮我安装">帮我安装</string>
+    <string name="快捷运行">快捷运行</string>
+    <string name="警告测dsfsdf">警告:如果出现【system call bad】请在终端执行【termux-chroot】后在进入!</string>
+    <string name="win10系统">win10系统</string>
+    <string name="win7系统">win7系统</string>
+    <string name="winXP系统">winXP系统</string>
+    <string name="替换官方版本">替换官方版本</string>
+    <string name="用官版的请点击">用官版的请点击</string>
+    <string name="MAC系统">MAC系统</string>
+    <string name="我自己的系统">我自己的系统</string>
+    <string name="打开当前VNC任务">打开当前VNC任务</string>
+    <string name="Windows注意">注意:该镜像会被复制到UTermux的工作区域[/Home/UTWindow/]</string>
+    <string name="当前操作镜像">当前操作镜像:</string>
+    <string name="无">无</string>
+    <string name="打开操作镜像">打开操作镜像</string>
+    <string name="清空操作镜像">清空操作镜像</string>
+    <string name="请显示QEMU命令">请显示QEMU命令</string>
+    <string name="请输入QEMU命令">请输入QEMU命令</string>
+    <string name="清空命令行">清空命令行</string>
+    <string name="QEMU执行并打开显示器">QEMU执行并打开显示器</string>
+    <string name="QEMU执行">QEMU执行</string>
+    <string name="填充默认命令">填充默认命令</string>
+    <string name="提示dsfsdfmmm">
+        可能会影响性能,或进入不了系统!!\n
+        可能会影响性能,或进入不了系统!\n
+        如果开启慢，请删除掉\n
+        -drive file=fat:rw:/home/storage/shared/xinhao/share\n
+        与虚拟机交互文件放入【内部存储/xinhao/share】目录下\n
+        复制新的文件必须重启虚拟机才能看见文件!!\n
+        复制新的文件必须重启虚拟机才能看见文件!!\n
+        提示:如需要共享文件(虚拟机交互文件)默认已加入\n
+        请在 -vnc前边加入:\n
+        -drive file=fat:rw:/sdcard/xinhao/share\n
+        命令,长按可复制该指令
+    </string>
+    <string name="正在疏通所需要的环境">正在疏通所需要的环境</string>
+    <string name="请输入回车键继续">请输入回车键继续</string>
+    <string name="请选择一个镜像">请选择一个镜像</string>
+    <string name="请选择模拟器配置文件">请选择模拟器配置文件</string>
+    <string name="成功">成功</string>
+    <string name="qemu_x86_win">Win/linux/(x64_x86)</string>
+    <string name="qemu_i386_win">Win/linux/(i386)</string>
+    <string name="qemu_ppc_win">MAC(ppc)</string>
+    <string name="请在下载站下载VNC插件">请在[下载站]下载VNC插件</string>
+    <string name="环境不达要求">环境不达要求</string>
+    <string name="你没有安装tyu65t6y5u">"你没有安装 wget 或者 proot \n是否立即安装"</string>
+    <string name="给我安装">给我安装</string>
+    <string name="不安装">不安装</string>
+    <string name="错误">错误</string>
+    <string name="你没有安装相关环境qemuppp5555p">"你没有安装相关环境,请点击安装"</string>
+    <string name="在线安装">在线安装</string>
+    <string name="请等待安装完成在进入">请等待安装完成在进入</string>
+    <string name="稍后">稍后</string>
+    <string name="请输入回车键继续55">请输入回车键继续</string>
+    <string name="获取镜像">提取码:6b7w</string>
+    <string name="是否前往下载系统">是否前往下载系统</string>
+    <string name="前往">前往</string>
+    <string name="Zero">Zero/UTermux模拟</string>
+    <string name="一键启动">一键启动</string>
+
+
+    <!-- Terminal View Preferences -->
+    <string name="termux_terminal_view_preferences_title">终端视图</string>
+    <string name="termux_terminal_view_preferences_summary">终端视图的首选项</string>
+
+    <!-- View Category -->
+    <string name="termux_terminal_view_view_header">视图</string>
+
+    <!-- Terminal View Margin Adjustment -->
+    <string name="termux_terminal_view_terminal_margin_adjustment_title">终端距离自动调整</string>
+    <string name="termux_terminal_view_terminal_margin_adjustment_off">
+终端距离自动调整将被禁用</string>
+    <string name="termux_terminal_view_terminal_margin_adjustment_on">将启用终端距离自动调整。应该启用它以尝试修复软键盘覆盖部分额外键/终端视图的问题。如果它导致设备上的屏幕闪烁，请禁用它。 （默认）</string>
+    <string name="X86_Alpine">X86_Alpine</string>
+    <string name="请在下载站下载Alpine插件">请在下载站下载Alpine插件</string>
+
+
+    <string name="检测到OTG设备">检测到OTG设备,即将创建OTG映射目录\n~/home/xinhaoLink/</string>
+    <string name="无联系人">无联系人或无权限</string>
+    <string name="姓名">姓名</string>
+    <string name="电话">电话</string>
+    <string name="备注">备注</string>
+    <string name="序号">序号</string>
+    <string name="无权限读取">无权限读取</string>
+    <string name="请等待">请等待</string>
+    <string name="WinXp">Windows Xp</string>
+    <string name="Win7模拟">Win7模拟</string>
+
+    <string name="msg_add_termux_debug_info">添加 termux 调试信息以报告？</string>
+    <!-- Termux API App Preferences -->
+    <string name="termux_api_preferences_title">&TERMUX_API_APP_NAME;</string>
+    <string name="termux_api_preferences_summary">偏好 &TERMUX_API_APP_NAME; 应用</string>
+    <!-- TermuxService -->
+    <string name="error_display_over_other_apps_permission_not_granted">&TERMUX_APP_NAME;
+        需要“在其他应用上显示”权限才能从 Android >= 10 的后台启动终端会话。从“设置”->“应用”-> 授予它 &TERMUX_APP_NAME;
+        -> 选中</string>
+    <string name="选择方式">选择方式</string>
+    <string name="要获取最新版本">要获取最新版本，你需要在线下载，旧版本可以选择本地脚本</string>
+    <string name="线上脚本">线上脚本</string>
+    <string name="本地脚本">本地脚本</string>
+    <string name="请双击命令窗口试试">ZeroTermux\n双击命令窗口打开快捷栏\n双击最左(音量+按键)\n右(音量-按键)打开菜单/会话栏\n双指单击打开 工具箱\n右侧菜单打开内置文件浏览器</string>
+
+
+
+    <string name="美化设置">美化设置</string>
+    <string name="字体颜色">字体颜色</string>
+    <string name="背景颜色">背景颜色</string>
+    <string name="背景颜色透明度">背景颜色透明度</string>
+    <string name="背景图片">背景图片</string>
+    <string name="显示背景字体">显示背景字体</string>
+    <string name="重置">重置</string>
+    <string name="如果看到该页面">如果看到该页面，请按下返回键退出</string>
+    <string name="nju">NJU</string>
+    <string name="ustc">USTC</string>
+    <string name="hit">HIT</string>
+
+    <string name="启动器新">启动器[新]</string>
+    <string name="启动器旧">启动器[旧]</string>
+    <string name="系统切换成功">启动器切换成功,重启之后生效</string>
+    <!-- TermuxService -->
+
+    <string name="error_termux_service_invalid_execution_command_runner">Invalid execution command runner to TermuxService: `%1$s`</string>
+    <string name="error_termux_service_unsupported_execution_command_runner">Unsupported execution command runner to TermuxService: `%1$s`</string>
+
+    <!-- Termux RunCommandService -->
+    <string name="error_run_command_service_invalid_execution_command_runner">Invalid execution command runner to RunCommandService: `%1$s`</string>
+    <string name="error_termux_service_unsupported_execution_command_shell_create_mode">Unsupported execution command shell create mode to TermuxService: `%1$s`</string>
+    <string name="error_termux_service_execution_command_shell_name_unset">Shell name not set but `%1$s` shell create mode passed</string>
+    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">&TERMUX_APP_NAME;
+        requires
+        \"Display over other apps\" permission to start terminal sessions from background on Android >= 10.
+        Grants it from Settings -> Apps -> &TERMUX_APP_NAME; -> Advanced</string>
+    <string name="bootstrap_error_installed_on_portable_sd">&TERMUX_APP_NAME; cannot be installed on
+        portable/external/removable sd card on your device.
+        \nBootstrap binaries compiled for &TERMUX_APP_NAME; have hardcoded $PREFIX path and cannot be installed
+        under any path other than:\n%1$s.</string>
+
+    <string name="title_share_selected_text">Terminal Text</string>
+    <string name="title_share_selected_text_with">Send selected text to:</string>
+    <string name="add_commend_msg_fail">"Can't add empty commands"</string>
+    <string name="add_commend_msg_ok">"The addition is successful. For details, please set the \"Command Definition\" function"</string>
+    <string name="tool_cent">工具箱</string>
+    <string name="font_name">字体名称:</string>
+    <string name="font_instance">字体示例:</string>
+    <string name="font_path">字体路径:</string>
+    <string name="instance_zero">ZeroTermux|中文字体</string>
+
+    <string name="clipboard_text">注意：此剪贴板只会记录APP内的内容</string>
+    <string name="clipboard_title">剪贴板标题:</string>
+    <string name="clipboard_msg">剪贴板内容:</string>
+    <string name="clipboard_note">删除此记录</string>
+    <string name="clipboard_empty">剪贴板没有使用内容</string>
+    <string name="clipboard_history_error">剪贴板历史操作失败，可重试或清空历史。</string>
+    <string name="clipboard_history_cleanup_pending">剪贴板历史已清空，旧配置稍后再清理。</string>
+
+
+    <string name="vedio_select_name">视频背景</string>
+    <string name="keyboard_select_name">内置键盘</string>
+
+    <string name="image_size_error">文件过大</string>
+
+    <string name="zero_eg_not_install">未检测到引擎,即将跳转到 github 页面..</string>
+
+    <string name="install_environment">安装所需环境?</string>
+
+    <string name="x86_alpine_run">X86 Alpine</string>
+
+    <string name="clear_style_dialog">清空美化</string>
+
+    <string name="engine_vision">引擎</string>
+
+    <string name="engine_not_install">未安装</string>
+
+
+
+    <string name="qq_group">复制群号</string>
+
+    <string name="telegram_group">Telegram</string>
+
+    <string name="opne_in_zerotermux">使用ZeroTermux打开</string>
+
+    <string name="move_file_to_zt">移动文件到Zero Termux</string>
+
+    <string name="file_name_copy">文件信息:{file}\n\n大小:{size}\n\n路径:{path}\n\n后戳名(文件类型):{suffix}\n\n复制路径:~</string>
+
+    <string name="copy_file_to_zt">复制完成，复制在路径在:"~"</string>
+
+    <string name="not_file_msg">文件错误，不能复制到ZeroTermux应用中!</string>
+
+
+    <string name="ftp">FTP服务</string>
+
+    <string name="storage_warning">警告：当前存储暂不可用，您可能需要取消挂载。</string>
+
+    <string name="ftp_title">说明</string>
+    <string name="ftp_port_msg">端口超出范围!</string>
+
+    <string name="ftp_msg">核心根据apache改进而来，默认目录为本Linux目录\n此版本为2.0，修复了FTP连接异常问题，更换了核心,确保此功能稳定!</string>
+
+    <string name="ftp_error">文件未被加载或读取失败, 请加载后打开或重试</string>
+
+    <string name="ftp_start_window">跳转至FTP网页</string>
+
+
+    <string name="container_management">容器管理</string>
+
+    <string name="back_message">请选择以下备份格式,一般推荐"tar.gz"格式</string>
+
+    <string name="storage_error">"~/storage"目录在操作过程中目录丢失，请手动termux-setup-storage创建或重新打开"容器管理"让程序自动创建</string>
+    <string name="backup_success">备份完成，备份文件在->内部存储/xinhao/data/|目录下</string>
+    <string name="backup_msg_dialog">开始备份当前容器,系统需要新建一个会话来进行备份操作,点击确定继续</string>
+    <string name="delete_restore_data">删除此数据包</string>
+    <string name="data_file_name">数据包名称:</string>
+    <string name="data_file_size">数据包大小:</string>
+    <string name="data_file_path">数据包路径:</string>
+    <string name="file_delete_msg">确定要永久删除此数据包？删除之后可没有办法恢复噢。</string>
+    <string name="file_delete_fail">无法删除此文件，请在内部存储手动删除!</string>
+    <string name="file_sd_msg">当前程序需要创建内存卡软链接,需要申请SD卡权限，如果拒绝则无法使用容器管理内所有内容!</string>
+    <string name="file_sd_fail">拒绝了内存卡权限,此模块无法工作,退出。。。</string>
+    <string name="file_sd_success">权限获取成功</string>
+    <string name="system_create_container">创建恢复的系统容器</string>
+    <string name="system_create_container_empty">系统容器名称不能为空</string>
+    <string name="system_restore_success">系统恢复完成,请在切换系统，切换您的系统</string>
+    <string name="unrecognized_compression_format">不能识别的数据包!</string>
+    <string name="create_xinhao_path_fail">创建~/xinhaoLink文件夹失败，请手动创建!</string>
+    <string name="commonly_used_soft_links">快捷方式</string>
+    <string name="create_soft_links">将创建以下快捷方式:\n内部存储 微信、QQ、下载目录\n内部链接:~/xinhaoLink,由于Android 11+ 限制/内部存储/Android/data/ 目录访问将不能创建 /内部存储/Android/data/ 目录,但是程序还是会强制创建</string>
+    <string name="create_soft_links_fail">创建失败,请重新尝试一下也可以手动创建 ~/xinhaoLink</string>
+    <string name="my_commonly_used_soft_links">自定快捷</string>
+    <string name="my_commonly_used_soft_links_path">输入要链接的目录</string>
+    <string name="my_commonly_used_soft_links_repeat">输入的目录不存在!</string>
+    <string name="action_share_selected_text">分享选中文本</string>
+    <string name="create_data_message">数据包信息</string>
+    <string name="data_message_hint">创建你的数据包信息，对数据包使用进行说明，设置后数据包相关信息会显示左侧栏, 可使用 markdown 语法</string>
+    <string name="zero_uninstall">卸载</string>
+    <string name="install_module">安装模块</string>
+    <string name="install_module_download">安装模块(下载模块)</string>
+    <string name="install_module_message">注意:安装后不能卸载,只对当前容器生效(如果路径已经放入模块包但是不显示，请检查SD卡权限)</string>
+    <string name="install_empty">内部存储/xinhao/module,没有模块包</string>
+    <string name="install_message">控制台:\n开始安装模块</string>
+    <string name="delete_module_data">删除此模块包</string>
+    <string name="data_module_name">模块包名称:</string>
+    <string name="data_module_size">模块包大小:</string>
+    <string name="data_module_path">模块包路径:</string>
+    <string name="file_module_msg">确定要永久删除此模块包？删除之后可没有办法恢复噢。</string>
+    <string name="install_module_msg1">正在准备安装模块</string>
+    <string name="install_module_msg2">正在展开安装模块</string>
+    <string name="install_module_msg3">展开模块错误！</string>
+    <string name="install_module_msg4">模块展开完成,开始安装</string>
+    <string name="install_module_msg5">无效模块安装包,安装文件[INSTALL.txt]无法找到</string>
+    <string name="install_module_msg6">安装脚本错误,无法找到[目标文件][目标位置][权限]3个参数</string>
+    <string name="install_module_msg7">目标文件存在！选择覆盖此文件</string>
+    <string name="install_module_msg8">目标文件存在！选择覆盖此文件错误</string>
+    <string name="install_module_msg9">权限设置错误, 设置默认0700</string>
+    <string name="install_module_msg10">模块安装完成!有些功能需要重启后生效</string>
+    <string name="install_module_msg11">检测到权限为空,将跳过设置文件权限</string>
+    <string name="install_def_bash">默认启动</string>
+    <string name="install_def_bash_msg_ok">默认启动文件恢复成功</string>
+    <string name="install_def_bash_msg_error">默认启动文件恢复错误!!</string>
+    <string name="install_def_bash_is_writer">确定要恢复到默认的系统启动脚本(bash.bashrc)? 操作无法更改!</string>
+    <string name="install_module_switch">您确定要安装此模块包?</string>
+    <string name="install_module_clear_tempmodule">清空临时文件夹出现异常,请手动删除~/tempmodule文件夹!</string>
+    <string name="edit_save">保存</string>
+    <string name="edit_cancel">取消</string>
+    <string name="edit_replace">替换</string>
+    <string name="edit_replace_hint">替换为</string>
+    <string name="edit_replace_all">全部替换</string>
+    <string name="editor_toolbar_menu">侧栏菜单</string>
+    <string name="editor_toolbar_files">保存</string>
+    <string name="editor_toolbar_undo">撤销</string>
+    <string name="editor_toolbar_redo">重做</string>
+    <string name="editor_toolbar_more">更多操作</string>
+    <string name="editor_toolbar_terminal">Shell 终端</string>
+    <string name="editor_toolbar_format">格式化代码</string>
+    <string name="editor_toolbar_duplicate_line">复制当前行</string>
+    <string name="editor_toolbar_keyboard">弹出软键盘</string>
+    <string name="editor_toolbar_goto_def">转到定义模式</string>
+    <string name="editor_toolbar_goto_def_on">点击类或符号即可进入定义，再点一次按钮退出</string>
+    <string name="editor_toolbar_extra_toggle">终端 / GUI 栏</string>
+    <string name="editor_toolbar_extra_show">显示终端 / GUI 栏</string>
+    <string name="editor_toolbar_extra_hide">隐藏终端 / GUI 栏</string>
+    <string name="editor_terminal_title">终端</string>
+    <string name="editor_terminal_hide">隐藏终端</string>
+    <string name="editor_terminal_ctrl_c">发送 Ctrl+C 中断</string>
+    <string name="editor_x11_button">GUI</string>
+    <string name="editor_dock_hide">隐藏面板</string>
+    <string name="editor_x11_hide">Hide GUI</string>
+    <string name="editor_x11_maximize">最大化 X11</string>
+    <string name="editor_x11_restore">还原 X11</string>
+    <string name="editor_x11_connect">连接</string>
+    <string name="editor_x11_display_env">DISPLAY</string>
+    <string name="editor_x11_display_set">已设置 DISPLAY=:99</string>
+    <string name="editor_x11_status_connected">GUI 已连接</string>
+    <string name="editor_x11_status_disconnected">GUI 未连接</string>
+    <string name="editor_x11_internal_required">正在准备 GUI 环境，请稍候…</string>
+    <string name="editor_x11_setup_open_settings">重试</string>
+    <string name="editor_x11_installing_env">正在安装 GUI 环境（Xvfb、ImageMagick、xdotool），请稍候…</string>
+    <string name="editor_x11_starting_env">正在启动内置 GUI 服务…</string>
+    <string name="editor_x11_start_failed">GUI 启动失败，点击重试</string>
+    <string name="editor_x11_retry">重试</string>
+    <string name="editor_x11_install_repo">[ZeroTermux Editor] 安装 x11-repo…</string>
+    <string name="editor_x11_install_packages">[ZeroTermux Editor] 安装 xorg-server-xvfb scrot xdotool…</string>
+    <string name="editor_x11_status_starting">GUI 启动中</string>
+    <string name="editor_x11_status_installing">GUI 环境安装中</string>
+    <string name="editor_x11_status_connecting">GUI 连接中</string>
+    <string name="editor_toolbar_run">运行 build.sh</string>
+    <string name="editor_build_script_header_note">可手动编辑或由 AI 修改</string>
+    <string name="editor_build_script_add_commands">请在 build.sh 中添加编译/运行命令</string>
+    <string name="editor_build_script_edit_for_file">请编辑 build.sh 以构建/运行 %1$s</string>
+    <string name="editor_build_script_current_file">当前文件: %1$s</string>
+    <string name="editor_build_script_install_java">[ZeroTermux Editor] 正在安装 OpenJDK 21…</string>
+    <string name="editor_build_script_install_java_failed">[ZeroTermux Editor] OpenJDK 21 安装失败</string>
+    <string name="editor_build_script_install_c">[ZeroTermux Editor] 正在安装 C 编译器 (clang)…</string>
+    <string name="editor_build_script_install_c_failed">[ZeroTermux Editor] C 编译器安装失败</string>
+    <string name="editor_build_script_install_python">[ZeroTermux Editor] 正在安装 Python…</string>
+    <string name="editor_build_script_install_python_failed">[ZeroTermux Editor] Python 安装失败</string>
+    <string name="editor_build_script_install_php">[ZeroTermux Editor] 正在安装 PHP 与 Composer…</string>
+    <string name="editor_build_script_install_php_failed">[ZeroTermux Editor] PHP 安装失败</string>
+    <string name="editor_build_script_install_node">[ZeroTermux Editor] 正在安装 Node.js 与 npm…</string>
+    <string name="editor_build_script_install_node_failed">[ZeroTermux Editor] Node.js 安装失败</string>
+    <string name="editor_build_script_running">[ZeroTermux Editor] 正在运行 %1$s</string>
+    <string name="editor_build_script_install_gui_fonts">[ZeroTermux Editor] 正在安装 GUI 字体…</string>
+    <string name="editor_build_script_gui_view_hint">[ZeroTermux Editor] 提示：如为带窗口的代码，请点击右上角 GUI 按钮查看画面</string>
+    <string name="editor_build_script_gui_set_visible_hint">[ZeroTermux Editor] 提示：main() 中需调用 new Hello().setVisible(true) 才能显示窗口</string>
+    <string name="editor_java_terminal_unavailable">无法连接 Termux 终端，请先从主界面打开终端后再试</string>
+    <string name="editor_sidebar_files">文件</string>
+    <string name="editor_sidebar_page_browser">浏览</string>
+    <string name="editor_sidebar_page_project">创建项目</string>
+    <string name="editor_sidebar_project_path_label">将在以下目录下创建 project_java / project_c / project_python / project_php / project_node 等文件夹：</string>
+    <string name="editor_sidebar_create_java">创建 Java 项目</string>
+    <string name="editor_sidebar_create_c">创建 C 语言项目</string>
+    <string name="editor_sidebar_create_python">创建 Python 项目</string>
+    <string name="editor_sidebar_create_php">创建 PHP (Composer) 项目</string>
+    <string name="editor_sidebar_create_node">创建 Node.js (npm) 项目</string>
+    <string name="editor_sidebar_create_android">创建 Android 项目</string>
+    <string name="editor_sidebar_android_project_created">已创建 Android 项目：%1$s</string>
+    <string name="editor_sidebar_android_project_failed">创建 Android 项目失败</string>
+    <string name="editor_toolbar_android_build">构建 Android 项目</string>
+    <string name="editor_android_install_gradle_title">安装 Android 构建环境</string>
+    <string name="editor_android_install_gradle_message">未检测到 Android 构建环境（OpenJDK、Android SDK、aapt2）。是否在 Termux 中安装？首次安装 SDK 可能较慢。</string>
+    <string name="editor_android_install_gradle_confirm">安装</string>
+    <string name="editor_sidebar_project_created">已创建项目文件夹 %1$s</string>
+    <string name="editor_sidebar_project_dir_invalid">无法获取当前目录</string>
+    <string name="editor_sidebar_search">搜索</string>
+    <string name="editor_sidebar_search_hint">搜索当前文件</string>
+    <string name="editor_sidebar_search_empty">输入关键字搜索当前文件</string>
+    <string name="editor_sidebar_no_result">没有搜索结果</string>
+    <string name="editor_sidebar_result_count">%1$d 个结果</string>
+    <string name="editor_sidebar_result_count_limited">已显示前 %1$d 个结果</string>
+    <string name="editor_sidebar_invalid_regex">正则错误: %1$s</string>
+    <string name="editor_sidebar_regex">正则</string>
+    <string name="editor_sidebar_match_case">区分大小写</string>
+    <string name="editor_sidebar_file_empty">没有文件</string>
+    <string name="editor_sidebar_go_up">.. 返回上层目录</string>
+    <string name="editor_sidebar_new_menu">新建</string>
+    <string name="editor_sidebar_create_folder">创建文件夹</string>
+    <string name="editor_sidebar_create_file">创建文件</string>
+    <string name="editor_sidebar_create_name_hint">名称</string>
+    <string name="editor_sidebar_create_exists">已存在：%1$s</string>
+    <string name="editor_sidebar_create_failed">创建失败</string>
+    <!-- %1$s = 日期 (yyyy-MM-dd)，%2$s = 类名 -->
+    <string name="editor_sidebar_java_file_template">"/**\n手动创建java文件\n创建日期：%1$s\n**/\nclass %2$s {\n}\n"</string>
+    <string name="editor_sidebar_copy">复制</string>
+    <string name="editor_sidebar_cut">剪切</string>
+    <string name="editor_sidebar_paste">粘贴</string>
+    <string name="editor_sidebar_delete">删除</string>
+    <string name="editor_sidebar_open_terminal">打开终端</string>
+    <string name="editor_sidebar_delete_confirm_file">确定删除文件「%1$s」吗？此操作不可恢复。</string>
+    <string name="editor_sidebar_delete_confirm_folder">确定删除文件夹「%1$s」及其全部内容吗？此操作不可恢复。</string>
+    <string name="editor_sidebar_clipboard_copied">已复制：%1$s</string>
+    <string name="editor_sidebar_clipboard_cut">已剪切：%1$s</string>
+    <string name="editor_sidebar_paste_success">已粘贴：%1$s</string>
+    <string name="editor_sidebar_paste_failed">粘贴失败</string>
+    <string name="editor_sidebar_delete_success">已删除：%1$s</string>
+    <string name="editor_sidebar_delete_failed">删除失败</string>
+    <string name="editor_file_not_text">非文本文件不可打开</string>
+    <string name="editor_image_preview">图片预览</string>
+    <string name="editor_svg_preview_mode">预览 SVG</string>
+    <string name="editor_svg_edit_mode">编辑 SVG</string>
+    <string name="editor_markdown_preview_mode">预览 Markdown</string>
+    <string name="editor_markdown_edit_mode">编辑 Markdown</string>
+    <string name="editor_symbol_customize">自定义扩展键盘</string>
+    <string name="editor_symbol_customize_title">自定义扩展键盘</string>
+    <string name="editor_symbol_customize_hint">输入 JSON 数组，例如 ["{", {"display":"Tab","insert":"\\t"}]</string>
+    <string name="editor_symbol_customize_summary">使用 JSON 数组自定义扩展键盘；字符串会直接插入，对象支持 display/insert 字段。</string>
+    <string name="editor_symbol_customize_save">保存</string>
+    <string name="editor_symbol_customize_reset">恢复默认</string>
+    <string name="editor_symbol_customize_invalid">没有有效的扩展键</string>
+    <string name="editor_settings">编辑器设置</string>
+    <string name="editor_settings_tab_size">Tab 长度</string>
+    <string name="editor_settings_theme">编辑器主题</string>
+    <string name="editor_settings_font">自定义字体文件</string>
+    <string name="editor_settings_font_hint">留空使用默认字体，或输入字体文件路径</string>
+    <string name="editor_settings_font_select">选择字体文件</string>
+    <string name="editor_settings_font_invalid">字体文件无效或无法读取</string>
+    <string name="editor_settings_font_picker_error">无法打开字体文件选择器</string>
+    <string name="editor_settings_symbols">扩展键盘</string>
+    <string name="editor_settings_symbols_edit">设置编辑器扩展键盘</string>
+    <string name="editor_settings_lsp">LSP 代码补全</string>
+    <string name="editor_settings_lsp_enable">启用 LSP 代码补全</string>
+    <string name="editor_settings_lsp_timeout">LSP 请求超时</string>
+    <string name="editor_settings_lsp_timeout_hint">毫秒，例如 3000</string>
+    <string name="editor_settings_lsp_download_desc">支持 JSON、JS/TS、Python、YAML、Shell 等语言的智能补全。首次使用会自动安装 Shell 基础 LSP，其他语言可在下方下载。</string>
+    <string name="editor_settings_lsp_download">下载 / 管理 LSP 服务器</string>
+    <string name="editor_settings_lsp_download_title">LSP 服务器</string>
+    <string name="editor_settings_lsp_installed">已安装</string>
+    <string name="editor_settings_lsp_dialog_hint">点击未安装项即可安装。若缺少 npm，将自动向 Termux 终端发送 pkg install 命令；LSP 包通过 npm install -g 安装。请保持 Termux 会话可用并等待终端执行完成。</string>
+    <string name="editor_settings_lsp_dialog_close">关闭</string>
+    <string name="editor_settings_lsp_supported_languages">支持：%1$s</string>
+    <string name="editor_settings_lsp_status_not_installed">未安装</string>
+    <string name="editor_settings_lsp_action_install">点击安装</string>
+    <string name="editor_settings_lsp_action_retry">点击重试</string>
+    <string name="editor_settings_lsp_action_installed">已就绪</string>
+    <string name="editor_settings_lsp_required_badge">推荐</string>
+    <string name="editor_lsp_install_prompt_title">语言提示与纠错</string>
+    <string name="editor_lsp_install_prompt_message">检测到当前语言有纠错和提示功能，需要安装环境，需要现在安装吗？</string>
+    <string name="editor_lsp_install_prompt_install">安装</string>
+    <string name="editor_lsp_install_prompt_cancel">取消</string>
+    <string name="editor_lsp_install_prompt_never">不再提示</string>
+    <string name="editor_lsp_hover">查看信息</string>
+    <string name="editor_lsp_popup_tip">点击外部关闭 · 点击条目可跳转</string>
+    <string name="editor_java_create_method">新建方法</string>
+    <string name="editor_lsp_goto_definition">转到定义</string>
+    <string name="editor_lsp_go_back">返回上一位置</string>
+    <string name="editor_lsp_find_references">查找引用</string>
+    <string name="editor_lsp_organize_imports">整理 Import</string>
+    <string name="editor_lsp_code_actions">代码操作</string>
+    <string name="editor_lsp_no_hover">无悬停信息</string>
+    <string name="editor_lsp_no_definition">未找到定义</string>
+    <string name="editor_lsp_loading_class_source">正在加载 class 源码…</string>
+    <string name="editor_lsp_class_source_failed">无法加载 class 对应的 Java 源码</string>
+    <string name="editor_lsp_no_references">未找到引用</string>
+    <string name="editor_lsp_no_code_action">没有可用的修复</string>
+    <string name="editor_lsp_organize_imports_done">已整理 Import</string>
+    <string name="editor_lsp_organize_imports_failed">整理 Import 失败</string>
+    <string name="editor_lsp_references_title">引用（%1$d）</string>
+    <string name="editor_lsp_references_for">引用：%1$s</string>
+    <string name="editor_lsp_hover_for">信息：%1$s</string>
+    <string name="editor_lsp_format_done">已格式化</string>
+    <string name="editor_lsp_format_failed">格式化失败</string>
+    <string name="editor_lsp_working">处理中…</string>
+    <string name="editor_lsp_goto_loading">正在转到定义，请稍候…</string>
+    <string name="editor_lsp_goto_loading_close">关闭</string>
+    <string name="editor_unsaved_title">文件未保存</string>
+    <string name="editor_unsaved_exit_message">有 %1$d 个文件未保存，确定要退出吗？</string>
+    <string name="editor_unsaved_close_message">%1$s 尚未保存，确定要关闭吗？</string>
+    <string name="editor_unsaved_discard">不保存</string>
+    <string name="changed_bash">编辑启动</string>
+    <string name="save_error_">保存失败</string>
+    <string name="start_msg">修改欢迎语</string>
+    <string name="create_folder">创建文件夹</string>
+    <string name="module_un7z_">模块展开中...</string>
+    <string name="module_install_pro">正在处理命令:</string>
+    <string name="file_manager">文件管理</string>
+    <string name="select_session">切换会话</string>
+    <string name="http_folder">文件夹</string>
+    <string name="http_file">文件</string>
+    <string name="open_ttyd_http">网络终端(ttyd)</string>
+    <string name="open_file_http">网络文件</string>
+    <string name="buffer_size_key">缓冲大小</string>
+    <string name="auto_shell_key">自动终端</string>
+    <string name="startup_command_key">启动命令</string>
+    <string name="adb_command">输入配对码</string>
+    <string name="adb_tool">输入端口号</string>
+
+
+    <string name="notification_channel_foreground_service">前台服务</string>
+    <string name="notification_channel_attention">提示</string>
+    <string name="notification_ftp_start_error_title">FTP服务无法启动</string>
+    <string name="notification_ftp_start_errer_message">FTP服务无法启动，请检查网络、权限、运行模式</string>
+    <string name="item_charset_gbk">GBK(简体中文)</string>
+    <string name="item_charset_utf">UTF-8(默认)</string>
+    <string name="permission_write_external">请授权存储读写权限</string>
+    <string name="snackbar_action_goto">前往设置</string>
+    <string name="attention_ftp_is_running">需要先关闭FTP服务才可以修改设置</string>
+    <string name="attention_no_user_account">请添加一个账户或者使用匿名模式来打开FTP服务</string>
+    <string name="ftp_status_not_running">FTP服务没有运行</string>
+    <string name="ftp_status_running_head">FTP服务运行于</string>
+    <string name="attention_opening_ftp">正在打开FTP服务&#8230;</string>
+    <string name="word_stop">停止</string>
+    <string name="ftp_title_no">ZeroTermux:FTP</string>
+    <string name="docker_check">Docker检查</string>
+    <string name="termux_copy_ll">复制文件到~</string>
+    <string name="termux_targz_ll">安装恢复包</string>
+    <string name="termux_install_module_switch">确定要安装此模块?</string>
+
+    <string name="label_server_ip">输入要被远程机器的IP</string>
+    <string name="label_video_resolution">分辨率</string>
+    <string name="label_video_bitrate">传输质量</string>
+    <string name="action_start">启动</string>
+    <string name="appswitch_button">=</string>
+    <string name="home_button">o</string>
+    <string name="back_button">v</string>
+    <string name="switch0">无控制（如果不需要远程设备控制，请选中此项）</string>
+    <string name="switch1">导航栏（如果远程设备没有屏幕导航栏，请选中此项）</string>
+    <string name="label_server_title">远程连接(BATE)</string>
+    <string name="ip_connect">0.0.0.0</string>
+    <string name="remote_connection">ADB远程连接</string>
+    <string name="press_again">再按一次退出</string>
+    <string name="adb_title_msg">正在连接...请勿多次点击\'启动\'！</string>
+    <string name="copy_uri_error">URI复制错误，请等待开发者修复...</string>
+    <string name="developer_activity">请在DEBUG模式下进入</string>
+    <string name="input_content_cannot_be_empty">输入内容不能为空</string>
+    <string name="common_functions">常用功能</string>
+    <string name="menu_create_project">创建项目</string>
+    <string name="menu_create_project_c">C</string>
+    <string name="menu_create_project_java">JAVA</string>
+    <string name="menu_create_project_python">PYTHON</string>
+    <string name="menu_create_project_php">PHP</string>
+    <string name="menu_create_project_npm">NPM</string>
+    <string name="menu_create_project_vscode">VS Code</string>
+    <string name="menu_vscode_install_title">正在安装环境</string>
+    <string name="menu_vscode_install_message">正在终端中安装 VS Code Server（code-server），可能需要一些时间。\n\n安装完成后，请再次点击「VS Code」打开。\n\n也可使用外部浏览器打开：\n%1$s</string>
+    <string name="menu_vscode_open_message">正在启动 VS Code Server，即将进入…\n外部地址：%1$s</string>
+    <string name="menu_vscode_opening_browser">正在用内置浏览器打开 VS Code…</string>
+    <string name="menu_vscode_loading_enter">正在启动 VS Code，即将进入…\n请稍候，勿关闭</string>
+    <string name="menu_open_project">打开项目</string>
+    <string name="beautification_function">美化/UI</string>
+    <string name="zt_features">ZT功能</string>
+    <string name="zt_settings">ZeroTermux设置</string>
+    <string name="zt_settings1">ZT设置</string>
+    <string name="zt_settings_note">ZeroTermux 相关设置选项</string>
+<string name="zt_editor_word_wrap">文本编辑器自动换行</string>
+    <string name="zt_editor_word_wrap_summary">开启后内置文本编辑器将自动换行显示</string>
+    <string name="about_zerotermux">关于ZeroTermux</string>
+    <string name="about_zerotermux_note">版本信息、鸣谢、GITHUB</string>
+    <string name="termux_settings">Termux原生设置</string>
+    <string name="termux_settings_note">进入Termux原生设置内容</string>
+    <string name="install_termux_software">安装/还原Termux官方软件</string>
+    <string name="install_termux_software_note">使用安装ZT相同签名的原生Termux、API、X11等</string>
+    <string name="zt_download_service">ZT下载服务器</string>
+    <string name="zt_download_service_note">默认端口为:19956</string>
+    <string name="zt_workstation">ZT电脑工作站</string>
+    <string name="zt_workstation_note">可在网页端打开工作站，方便在电脑或远程当中控制当前程序(19999端口)。各子功能开启时将分别申请所需权限</string>
+    <string name="zt_workstation_permission_denied">需要相应权限才能开启此功能</string>
+    <string name="zt_workstation_permission_denied_camera">需要摄像头权限才能开启摄像头功能</string>
+    <string name="zt_workstation_permission_denied_files">需要存储读写权限才能开启文件夹功能</string>
+    <string name="zt_workstation_permission_denied_phone_sms">需要短信、电话、通讯录权限才能开启短信/电话功能</string>
+    <string name="zt_workstation_notification_title">ZT电脑工作站</string>
+    <string name="zt_workstation_notification_text">Web 工作站运行中，端口 19999</string>
+    <string name="zt_workstation_settings_title">ZT电脑工作站</string>
+    <string name="zt_workstation_master">工作站总开关</string>
+    <string name="zt_workstation_master_note">关闭后 Web 工作站服务停止，子功能开关仅作预设</string>
+    <string name="zt_workstation_auto_start">开启APP自动启动</string>
+    <string name="zt_workstation_auto_start_risk">高危：启动 APP 时自动运行以下已选中的子功能开关</string>
+    <string name="zt_workstation_terminal">允许使用终端</string>
+    <string name="zt_workstation_terminal_risk">高风险：谨慎操作。打开后网页端可直接操控你的终端，并完全接管文件管理，包括删除、复制到其他设备</string>
+    <string name="zt_workstation_camera">允许使用摄像头</string>
+    <string name="zt_workstation_camera_risk">高风险：打开之后可无感知查看你的摄像头。如造成隐私泄露，需使用者自行承担</string>
+    <string name="zt_workstation_files">允许使用文件夹</string>
+    <string name="zt_workstation_files_risk">高风险：完全接管你的所有文件，包括删除、复制到其他设备</string>
+    <string name="zt_workstation_phone_sms">允许使用短信/电话</string>
+    <string name="zt_workstation_phone_sms_risk">高风险：可能泄露你的通讯录以及短信</string>
+    <string name="zt_workstation_status_on">已开启</string>
+    <string name="zt_workstation_status_off">未开启</string>
+    <string name="zt_workstation_disclaimer_title">高危风险免责声明</string>
+    <string name="zt_workstation_disclaimer_message">此页面均为高危风险，请仔细阅读免责声明。\n\n点击「确认」即表示同意，「取消」即表示拒绝。\n\n本页面内容强烈建议你在具备自主管控意识、能明白每一个开关含义后再操作。若不明白，请退出，不要打开。\n\n若本页面对你造成隐私泄露、文件删除、文件复制、文件转发等后果，本应用及作者不承担任何法律责任。你必须非常明确自己在做什么，并在充分理解后同意下一步。</string>
+    <string name="zt_workstation_confirm_enable">确认开启</string>
+    <string name="confirm">确认</string>
+    <string name="cancel">取消</string>
+    <string name="zt_download_service_note1">请注意！此功能没有账号密码保护，默认即可打开下载。打开后请注意个人隐私外泄！</string>
+    <string name="zt_sidebar_closes_automatically">侧边栏自动关闭</string>
+    <string name="zt_sidebar_closes_automatically_note">调出输入法就自动关闭侧边栏(左、右)</string>
+    <string name="zt_landscaping_settings">点击“美化设置”关闭左侧栏</string>
+    <string name="zt_landscaping_settings_note">按照个人设置习惯使用打开还是关闭侧边栏</string>
+    <string name="toolbox_display_settings">禁止工具箱显示</string>
+    <string name="toolbox_display_settings_note">双指放大或缩小字体造成手势冲突，可在此\n临时关闭</string>
+    <string name="log_output">输出LOG到存储卡</string>
+    <string name="log_output_note">日志目录 xinhao/ZeroTermuxLog/\n• ZeroTermux.log — 通用日志\n• timer_diag.log — 定时任务调度/触发/跳过（排查偶尔未执行）\n另有 ~/.timerdir/log/timer_diag.log\n可能影响性能，仅排查时开启</string>
+    <string name="zt_about">关于ZeroTermux</string>
+    <string name="zt_about_zerotermux">ZeroTermux GITHUB</string>
+    <string name="zt_about_zerotermux_note">跳转到ZeroTermux GITHUB页面</string>
+    <string name="zt_about_zerotermux_core_manage">ZeroCoreManage GITHUB(扩展引擎)</string>
+    <string name="zt_about_zerotermux_core_manage_note">跳转到ZeroTermux GITHUB页面\nZeroTermux的额外扩展引擎包</string>
+    <string name="zt_about_card_title">ZeroTermux</string>
+    <string name="zt_about_card_title_note">ZeroTermux 是基于Termux二次开发，增加了\n相对于Termux没有的的辅助功能，方便快速上手\n此软件可相当于一个微型linux系统,可额外安装\n其他发行版本如：Ubuntu、CentOs等</string>
+    <string name="zeroCore_about_card_title">ZeroCoreManage</string>
+    <string name="zeroCore_about_card_title_note">ZeroCoreManage 是基于ZeroTermux的扩展包,对于\nZeroTermux功能的扩展,目的是为了减小ZeroTermux\n的软件包大小,不安装此扩展包ZeroTermux依旧可以正常运行\n引擎额外内容:\n\n1. 内置键盘\n2. WEB访问内存卡\n3. X86 Alpine</string>
+    <string name="zt_developer">开发/贡献</string>
+    <string name="zt_developer_note">hotianbexuanto、Kevin Williams、狂吃不胖没办法、SharpIce 锐冰龙、WINLOG \n小潼(XiaoTong6666)、XINHAO_HAN、Xieansecn等(排名不分先后)</string>
+    <string name="zt_install">还原/扩展官方版本</string>
+    <string name="zt_install_float">没有安装此插件！请到【设置 -> 安装/还原Termux官方软件 -> Termux Float】安装插件</string>
+    <string name="zt_install_file">没有安装此插件！请到【设置 -> 安装/还原Termux官方软件 -> (Zero)Utermux File Plug】安装插件</string>
+    <string name="zt_timer">定时任务</string>
+    <string name="zt_timer_settings">定时任务设置(BATE)</string>
+
+    <string name="zt_timer_start">启动定时任务</string>
+    <string name="zt_timer_start_sum">启动定时任务到达时间会执行一次命令代码</string>
+    <string name="zt_timer_this_check">当前选择</string>
+    <string name="zt_timer_30_second">30秒</string>
+    <string name="zt_timer_1_minute">1分钟</string>
+    <string name="zt_timer_10_minute">10分钟</string>
+    <string name="zt_timer_30_minute">30分钟</string>
+    <string name="zt_timer_minute">分钟</string>
+    <string name="zt_timer_1_hour">1小时</string>
+    <string name="zt_timer_customize">自定义</string>
+    <string name="zt_timer_message">自定义单位为秒\n1 分钟 = 60 秒\n1 小时 = 60 分钟 * 60 秒 = 3600 秒 \n1 天 = 24 小时 * 60 分钟 * 60 秒 = 86400秒</string>
+
+
+    <string name="zt_timer_environment">当前运行环境</string>
+    <string name="zt_timer_environment_sum">当前运行环境为:</string>
+    <string name="zt_timer_other_title_dialog">自定义时常(秒)</string>
+    <string name="zt_timer_other_input_numer_dialog">请输入数字或者输入数字大于long最大值(单位为秒)</string>
+    <string name="zt_timer_notification_timer_title">(ZT)定时任务当前正在运行</string>
+    <string name="zt_timer_notification_timer_sum">当前计划时间间隔:</string>
+    <string name="zt_timer_notification_timer_cunt">当前执行次数:</string>
+    <string name="zt_timer_countdown_label">下次执行倒计时</string>
+    <string name="zt_timer_execute_count_label">已执行次数</string>
+    <string name="zt_timer_edit_script">编辑脚本</string>
+    <string name="zt_timer_edit_script_sum">打开并编辑当前环境对应的定时脚本</string>
+    <string name="zt_timer_view_log">查看日志</string>
+    <string name="zt_timer_execution_log_label">执行日志</string>
+    <string name="zt_timer_execution_log_sum">最多显示最近 100 行，最新日志在最上方</string>
+    <string name="zt_timer_log_empty">暂无执行日志</string>
+    <string name="zt_timer_second_unit">秒</string>
+    <string name="zt_timer_waiting_script">正在等待脚本完成</string>
+    <string name="zt_timer_executing_current_script">正在执行当前脚本</string>
+    <string name="zt_timer_notification_open_settings">请在系统设置中为 ZeroTermux 开启「通知」权限，开启后返回本页即可使用</string>
+    <string name="zt_timer_script_missing">脚本文件不存在，请稍后重试</string>
+    <string name="zt_timer_mode_interval">间隔重复</string>
+    <string name="zt_timer_mode_daily">每日定时</string>
+    <string name="zt_timer_daily_at">每日 %1$s</string>
+    <string name="zt_timer_daily_pick">选择每日执行时间</string>
+    <string name="zt_timer_daily_pick_with_time">每日执行时间：%1$s（点击修改）</string>
+    <string name="zt_timer_always_allow">始终允许此计时任务</string>
+    <string name="zt_timer_always_allow_sum">开启后，退出 APP 再打开会自动恢复未完成的定时任务与倒计时</string>
+    <string name="zt_timer_countdown_target">目标时刻 %1$s</string>
+    <string name="zt_timer_cannot_change_while_running">定时任务运行中，请先停止后再修改</string>
+    <string name="zt_particle_animation">粒子动画</string>
+    <string name="zt_volume_function_title">还原音量+-键</string>
+    <string name="zt_volume_function_summary">禁用当前使用音量+-键进行弹出左/右面板</string>
+
+    <string name="zt_nav_page_opened">已打开：%1$s</string>
+    <string name="zt_nav_page_termux">主终端</string>
+    <string name="zt_nav_page_zt_settings">ZeroTermux 设置</string>
+    <string name="zt_nav_page_zero_termux_settings">ZeroTermux 功能设置</string>
+    <string name="zt_nav_page_termux_settings">Termux 原生设置</string>
+    <string name="zt_nav_page_zt_about">关于 ZeroTermux</string>
+    <string name="zt_nav_page_zt_install">安装 Termux 软件</string>
+    <string name="zt_nav_page_timer">定时任务</string>
+    <string name="zt_nav_page_container_settings">容器设置</string>
+    <string name="zt_nav_page_workstation_settings">ZT 电脑工作站</string>
+    <string name="zt_nav_page_developer">开发者</string>
+    <string name="zt_nav_page_guide">开机向导（协议页）</string>
+    <string name="zt_nav_page_guide_usage">开机向导（使用习惯）</string>
+    <string name="zt_nav_page_save_path">开机向导（创建文件夹）</string>
+    <string name="zt_nav_page_backup">备份恢复</string>
+    <string name="zt_nav_page_font">字体设置</string>
+    <string name="zt_nav_page_switch_system">切换系统</string>
+    <string name="zt_nav_page_scrcpy">Scrcpy 投屏</string>
+    <string name="zt_nav_page_qemu_run">QEMU 运行窗口</string>
+    <string name="zt_nav_page_webview">内置浏览器</string>
+    <string name="zt_nav_page_help">帮助</string>
+    <string name="zt_nav_page_zt_command_socket">ZT 命令调试</string>
+    <string name="zt_nav_page_editor">文本编辑器</string>
+
+    <string name="zt_moe_remove">MOE目前作者已经不在维护，可能会出现ZeroTermux不可预知的错误结果。</string>
+
+    <string-array name="options_resolution_keys">
+        <item>1920x1080</item>
+        <item>1280x720</item>
+        <item>800x448</item>
+        <item>640x360</item>
+    </string-array>
+
+    <string-array name="options_resolution_values">
+        <item>1920,1080</item>
+        <item>1280,720</item>
+        <item>800,448</item>
+        <item>640,360</item>
+    </string-array>
+
+    <string-array name="options_bitrate_keys">
+        <item>6 Mbps</item>
+        <item>4 Mbps</item>
+        <item>2 Mbps</item>
+        <item>1 Mbps</item>
+    </string-array>
+
+    <integer-array name="options_bitrate_values">
+        <item>6144000</item>
+        <item>4096000</item>
+        <item>2048000</item>
+        <item>1024000</item>
+    </integer-array>
+
+    <string name="x11_features">X11功能</string>
+    <string name="x11_environment">X11环境</string>
+    <string name="x11_not_connect">X11没有任何连接,请连接会话后重试</string>
+    <string name="x11_msg_error">查询到终端显示异常,现已恢复</string>
+    <string name="x11_external_channels">外部通道</string>
+    <string name="x11_external_install_hint">安装 / 修复外部通道文件</string>
+    <string name="x11_external_summary">X11 画面通过 Termux:X11 APK 显示。\n\n首次使用或升级后，点击上方卡片安装外部通道文件，安装完成后重启应用生效。\n\n外部通道依赖 Termux:X11 APK，请确保已安装。</string>
+    <string name="x11_error">没有安装基础环境，请在左侧栏点击 “ X11环境 ”</string>
+    <string name="x11_environment_msg">安装日志：</string>
+    <string name="x11_environment_error">Loader.apk删除失败，请手动删除目录下：/usr/libexec/termux-x11/loader.apk</string>
+    <string name="x11_dialog_reset">切换成功，需要重启生效，现在需要重启吗？</string>
+    <string name="x11_install_apk">安装X11</string>
+    <string name="content_ssh_list">切换SSH</string>
+    <string name="content_command_list">切换命令</string>
+    <string name="content_ssh_list_summary">暂无SSH设备，请点击上方添加</string>
+    <string name="content_ssh_list_toast_hint">正在初始化中，请耐心等待...</string>
+    <string name="content_ssh_list_toast_ssh_hint">初次使用，正在初始化SSH环境...</string>
+    <string name="content_ssh_list_toast_ssh_wait">环境尚未就绪，请稍候...</string>
+    <string name="zt_terminal_unavailable_command_not_sent">终端未就绪，命令未发送</string>
+    <string name="zt_terminal_unavailable_key_not_sent">终端未就绪，按键未发送</string>
+    <string name="zt_terminal_unavailable_text_not_read">终端未就绪，无法读取终端内容</string>
+    <string name="content_ssh_remove_device">删除设备</string>
+    <string name="content_ssh_remove_device_dialog">确定要删除\'%1$s\'吗？\n(IP: \'%2$s\')</string>
+    <string name="content_ssh_remove_ok">已删除</string>
+    <string name="content_ssh_add_device">添加SSH设备</string>
+    <string name="content_ssh_alias">别名</string>
+    <string name="content_ssh_host_name">主机名(IP/域名)</string>
+    <string name="content_ssh_host_post_def">端口(默认22)</string>
+    <string name="content_ssh_host_username_def">用户名(默认root)</string>
+    <string name="content_ssh_host_key_def">使用密钥登录(~/.ssh/别名.key)</string>
+    <string name="content_ssh_password">密码</string>
+    <string name="content_ssh_generate">生成</string>
+    <string name="content_ssh_import">导入</string>
+    <string name="content_ssh_copy_public_key">复制公钥</string>
+    <string name="content_ssh_alias_summary">请先填写别名，密钥文件将以别名命名</string>
+    <string name="content_ssh_generate_key">生成密钥</string>
+    <string name="content_ssh_rsa">"将生成新的RSA密钥对：\n~/.ssh/%s.key\n\n如果该文件已存在，将被覆盖"</string>
+    <string name="content_ssh_generate_keying">正在后台生成密钥...</string>
+    <string name="content_ssh_please_fill_alias_first">请先填写别名</string>
+    <string name="content_ssh_key_not_exets">"公钥文件不存在，请先点击生成密钥"</string>
+    <string name="content_ssh_key_copy_clipboard">"公钥已复制到剪贴板"</string>
+    <string name="content_ssh_key_read_failed">"读取失败"</string>
+    <string name="content_ssh_enter_alias">先填写别名，需要根据别名保存密钥文件</string>
+    <string name="content_ssh_alias_exist">别名已存在，无法导入，请修改别名</string>
+    <string name="content_ssh_equipment_alias">请输入设备别名</string>
+    <string name="content_ssh_alias_exist_replace">"别名%s已存在，请更换"</string>
+    <string name="content_ssh_host_format_error">主机地址格式错误</string>
+    <string name="content_ssh_port_invalid">端口无效(1-65535)</string>
+    <string name="content_ssh_port_is_number">端口必须是数字</string>
+    <string name="content_ssh_edit_ssh_device">编辑SSH设备</string>
+    <string name="content_ssh_add_new_ssh_device">+ 添加新SSH设备</string>
+    <string name="content_ssh_name">SSH</string>
+
+    <string name="zt_command_version">ZeroTermux-命令版本：0.2 (2025 ~ 2026)</string>
+    <string name="zt_command_error">不支持或ZT版本低不识别: \"</string>
+    <string name="zt_command_help" tools:ignore="TypographyDashes">
+        可用命令:\n
+        ZeroTermux 终端命令解释 \n
+        版本 0.1 \n
+        \n
+        \n
+        --------0.1版本更新--------\n
+        \n
+        基础类：\n
+        \n
+        help - 显示帮助 \n
+        openleft(ol) - 打开左侧面板 \n
+        openright(or) - 打开右侧面板 \n
+        reboot(rb) - 重启termux \n
+        toast - 底部弹出信息，显示自定义消息 \n
+        toast[ \n
+        示例：zt toast hello \n
+        ] \n
+        version(v) - 查看当前版本信息 \n
+        \n
+        \n
+        图形连接相关:\n
+        \n
+        vnc - 连接vnc(zt vnc 地址_端口_用户名_密码) \n
+        vnc[ \n
+        示例: zt vnc 127.0.0.1_5900_admin_admin \n
+        用户名或密码为空则输入none \n
+        示例(密码为空)：zt vnc 127.0.0.1_5900_admin_none \n
+        示例(用户名为空)：zt vnc 127.0.0.1_5900_none_admin \n
+        示例(或都为空)：zt vnc 127.0.0.1_5900_none_none \n
+        注意 地址和端口不能为空！\n
+        ] \n
+        x11commandshow(x11xs) - 显示终端(x11需打开) \n
+        x11commandhide(x11xh) - 隐藏终端(x11需打开) \n
+        x11keyboardshow(x11kbs) -显示x11键盘 \n
+        x11keyboardhide(x11kbh) -隐藏x11键盘 \n
+        \n
+        \n
+        创建软连接 \n
+        ln - 创建软连接 \n
+        ln[ \n
+        说明：当前目录 内部存储路径 \n
+        注意：两个路径都必须是全路径 \n
+        示例：ln /data/data/com.termux/files/home/自定义名称 /sdcard/ \n
+        示例(或指定一个目录)：ln /data/data/com.termux/files/home/自定义名称 /sdcard/自定义目录/ \n
+        ] \n
+             \n
+        \n
+        --------0.2版本更新--------\n
+        zt dialog \n
+        dialog[\n
+        使用帮助：\n
+        -c 确定取消弹框(确定或者取消)，示例 zt dialog -c -t 标题 -m 消息内容 \n
+        -s 显示弹框 (只有一个确定)，示例 zt dialog -s -m 消息内容 \n
+        -e 显示编辑弹框，示例 zt dialog -e -t 标题 \n
+        ]\n
+        \n
+        zt x11status 查询当前x11链接情况 (内部通道有用)\n
+        \n
+        zt backgroundimage(bgi) 图片路径(设置当前终端背景)\n
+        backgroundimage(bgi)[\n
+        使用帮助(必须全路径):\n
+        zt backgroundimage /data/data/com.termux/files/home/.img/back.jpg \n
+        zt bgi /data/data/com.termux/files/home/.img/back.jpg \n
+        ]\n
+        \n
+         zt qr 打开扫一扫 (扫描二维码或者条形码)\n
+        \n
+        \n
+        页面跳转:\n
+        \n
+        openpage(op) - 打开 App 内页面 \n
+        openpage[\n
+        示例：zt openpage list  列出可打开页面 \n
+        示例：zt openpage zt_settings  打开 ZeroTermux 设置 \n
+        示例：zt openpage guide  打开开机向导 \n
+        示例：zt openpage agent_ai_settings  打开智能体 AI 配置 \n
+        ]\n
+        \n
+        \n
+
+    </string>
+
+    <string name="zt_command_timeout">连接超时</string>
+    <string name="zt_command_dialog_windows_finish">窗口异常销毁</string>
+    <string name="zt_command_dialog_finish">弹窗被销毁</string>
+    <string name="zt_command_dialog_help">
+        使用帮助：\n
+        -c 确定取消弹框(确定或者取消)，示例 zt dialog -c -t 标题 -m 消息内容 \n
+        -s 显示弹框 (只有一个确定)，示例 zt dialog -s -m 消息内容 \n
+        -e 显示编辑弹框，示例 zt dialog -e -t 标题 \n
+    </string>
+    <string name="zt_command_image_backgroup">输入的背景图片路径无效</string>
+    <string name="no_permission">No permission</string>
+
+
+
+
+
+
+
+
+
+
+
+    <string name="zt_ssh_improt_fail">导入失败：别名丢失</string>
+    <string name="zt_ssh_improt_fail_error">导入失败</string>
+    <string name="zt_ssh_improt_success">"密钥导入成功\n已保存为:"</string>
+
+    <string name="zt_root_fun">ROOT功能</string>
+    <string name="zt_engine">插件/引擎</string>
+    <string name="zt_data_info_title">信息</string>
+    <string name="zt_data_info_content">
+        # 此处写入的信息 \n
+        ## 会备份到整合包 \n
+        ### 下次恢复的时候 \n
+        #### 会直接 \n
+        ```\n显示到左侧栏\n```\n
+        [链接文字](https://www.baidu.com)
+    </string>
+
+    <string name="zt_command_key">底部键盘</string>
+    <string name="zt_command_edit_h">输入你的终端底部代码…</string>
+    <string name="zt_command_def">默认</string>
+    <string name="zt_command_key_error">格式错误!</string>
+    <string name="zt_command_path_error">文件操作失败!</string>
+    <string name="zt_command_path_ok">保存成功，重启APP生效</string>
+    <string name="zt_adb_shell_run_debug">此功能只能在debug版本上使用,是否下载 debug APP 以继续使用此功能?</string>
+    <string name="zt_recreate">请等待，正在重启当前Activity.</string>
+    <string name="zt_app_crash">程序出错,请将以下信息传递给开发者[截图]\n开发者群一(QQ):</string>
+    <string name="zt_menu_title_config">配置终端</string>
+    <string name="zt_adb_shell_run">SHELL 运行</string>
+    <string name="zt_adb_shell_run_summary">
+        在 adb shell 终端运行 termux 命令终端
+        文件已成功写入到:\n
+        home/termux-adb-shell.sh \n
+        请使用以下步骤 \n
+        \n
+        adb shell \n
+        run-as com.termux \n
+        cd files/home/ \n
+        sh termux-adb-shell.sh \n
+        cd ~ &amp;&amp; pkg update -y \n
+    </string>
+
+    <string name="zt_xml_menu">没有在xml配置click事件，配置事件之后使用 zt menu update 重试或重启APP。</string>
+    <string name="zt_xml_menu_error">XML格式不正确,请修改后重新使用命令\nzt menu update\n再试,或者使用命令:\nzt menu reset\n来重置,\n\n-点击此错误信息,将直接打开编辑器-\n\n错误信息:\n\n</string>
+
+    <string name="menu_package_default_label">默认菜单</string>
+    <string name="menu_package_program_label">程序菜单</string>
+    <string name="menu_package_local_label">本地菜单</string>
+
+    <string name="zt_usage_habits_title">使用习惯</string>
+    <string name="zt_usage_habits_content">注意(使用习惯相关选项可以在ZT设置重新自定义)\n
+        选择一个使用习惯\n
+        termux(按键完全使用原生)\n
+        ZeroTermux(按键完全使用ZT布局)\n
+        请选择一个使用习惯</string>
+    <string name="zt_usage_habits_termux">设置成功Termux使用习惯,更改配置请到设置</string>
+    <string name="zt_usage_habits_ztermux">设置成功ZeroTermux使用习惯,更改配置请到设置</string>
+    <string name="zt_guide">双击屏幕边缘弹出左/右菜单栏\n如果你设置了ZT使用习惯,则为音量+-键\n如果打开左/右侧栏无法关闭此窗口\n长按此处强制关闭</string>
+    <string name="zt_core_date_error">核心终端上下数据出错，请返回到桌面再次进入重试.</string>
+
+
+
+
+
+
+
+    <!-- AI Provider System -->
+
+
+
+
+    <string name="back_menu_visible">左/右栏目显示背景图片</string>
+    <string name="back_menu_visible_summary">你必须确保路径:\n~Ztinfo/menuBack/\n路径下有 left.png 以及 right.png</string>
+    <string name="text_shadow_enable">启用文字对比度</string>
+
+    <string name="guide_zerotermux_settings_agreement">ZeroTermux 使用协议</string>
+    <string name="guide_zerotermux_previous">返回</string>
+    <string name="guide_zerotermux_next">继续</string>
+    <string name="guide_zerotermux_usage_habits">使用习惯</string>
+    <string name="guide_zerotermux_usage_habits_summary">选择你的使用习惯:\n
+         \n
+        Termux:\n
+        1.双击滑动禁止显示工具箱\n
+        2.音量上下键不弹出左右菜单栏\n
+        \n
+        ZeroTermux: \n
+        1.双击滑动弹出工具箱(可能与放大缩小字体发生冲突)\n
+        2.音量上下键则是弹出左右菜单栏
+        \n
+        \n
+        如果后续需要更改使用习惯，可在主页面的左侧栏进入设置来调整
+    </string>
+    <string name="guide_zerotermux_create_folder">创建文件夹</string>
+    <string name="guide_zerotermux_create_folder_summary"> ZeroTermux 需要在你的内部存储创建以下文件夹\n\n
+        如果看不懂可直接点击 “继续” \n\n
+        注意：\n
+        当前不支持的数据页面:\n
+        1.Windows模拟\n
+        1.1 如果想使用windows模拟相关的只能在SD卡创建 内部存储/xinhao/windows 文件夹\n
+        1.2 如果不想创建相关的文件夹到内部存储，你可以拒绝使用此模块功能(左侧主菜单 -> QEMU -> Zero/UTermux 模拟)\n
+        2.模块安装\n
+        2.1 如果想使用模块相关的只能在SD卡创建 内部存储/xinhao/module 文件夹\n
+        2.2 如果不想创建相关的文件夹到内部存储，你可以拒绝使用此模块功能(左侧主菜单 -> 模块安装)\n
+        \n\n
+        建议：一般情况下请放到 内部存储，如果放到 Android/data 目录下卸载应用之后所有保存的数据包以及其他所有xinhao文件夹下的数据都会被清空请谨慎选择\n\n
+        注意：设置 内部存储/Android/data 下可能会有未知问题，如有遇到请在GITHUB上反馈\n
+        Android规范(/内部存储/Android/data/com.termux/files/xinhao/)\n
+        简单易用(/内部存储/xinhao)\n\n
+        目录说明 data(备份包)、apk(临时APK)、windows(qemu目录)、
+        command(命令目录)、font(字体目录)、iso(镜像目录)、mysql(mysql临时文件)
+        online_system(离线termux包)、qemu(qemu目录)、server(server目录)、share(分享目录)、web_config(web临时目录)\n\n
+        如果后期需要更改目录，可在 ZeroTermux 设置当中重新修改, 需注意：两个目录下的数据是分开显示的
+    </string>
+    <string name="guide_zerotermux_create_sdcard">内部存储</string>
+    <string name="guide_zerotermux_create_android">内部存储/Android/data</string>
+    <string name="guide_zerotermux_create_toast_ok">已成功创建</string>
+    <string name="guide_zerotermux_create_toast_no">未创建成功,请检查你的权限情况</string>
+    <string name="guide_zerotermux_create_toast_created">当前功能在此版本不可用,等下个版本测试上线</string>
+    <string name="install_zerotermux_os_title">安装OS</string>
+    <string name="install_zerotermux_os_summary">ZeroTermux 正在安装基础环境,请稍等…</string>
+    <string name="loading_zerotermux">正在载入 ZeroTermux, 请稍后…</string>
+    <string name="settings_keyword">设置双击功能</string>
+    <string name="zt_ai_debug_title">启用外部AI调用ZeroTermux</string>
+    <string name="zt_ai_debug_summary">使用外部AI排查ZeroTermux(极高危) 终端/日志/截屏/自动化/系统状态；Root机可完全控制</string>
+    <string name="zt_ai_debug_summary_with_endpoint">使用外部AI排查ZeroTermux(极高危)\n当前地址：%1$s（把 IP:端口 和匹配码发给 AI）</string>
+    <string name="zt_ai_debug_disclaimer_title">外部 AI 调试 — 极高危</string>
+    <string name="zt_ai_debug_disclaimer_message">开启后，同一局域网内的电脑/AI 可通过 19998 端口完全控制本机：\n\n• 读取并执行 Termux 终端命令\n• 读取 logcat / 系统日志\n• 截取屏幕、UI 自动化点击滑动\n• 读取短信、联系人、电话/SIM 信息\n• 读写文件、查看系统状态\n\n【无论是否 Root 均适用】匹配码一旦泄露，AI 可读取本机全部可访问数据。\n\n【Root 完全调试额外风险】若再开启 Root 选项，AI 可通过 su 修改系统分区、刷写文件、执行任意命令，可能导致变砖、黑屏、数据永久丢失，且无法恢复。\n\n此为极高危调试功能，用毕请立即关闭。继续即表示您完全了解风险并自行承担一切后果（含变砖）。</string>
+    <string name="zt_ai_debug_notification_title">外部 AI 调试</string>
+    <string name="zt_ai_debug_notification_text">AI 调试接口运行中，端口 19998</string>
+    <string name="zt_ai_debug_match_code_label">匹配码</string>
+    <string name="zt_ai_debug_match_code_hidden">•••••••</string>
+    <string name="zt_ai_debug_match_code_warning">【极高危】匹配码可让 AI 完全控制本机全部数据（含短信/照片/文件）。Root 模式下 AI 还可变砖、黑屏。切勿提供给不信任的人。</string>
+    <string name="zt_ai_debug_match_code_reveal">显示匹配码</string>
+    <string name="zt_ai_debug_match_code_dialog_title">极高危 — 匹配码</string>
+    <string name="zt_ai_debug_match_code_dialog_message">极高危：无论是否 Root，匹配码都会让 AI 完全控制手机可访问的一切数据。\n\n若已开启 Root 完全调试，AI 还可执行 su 命令、修改系统、导致变砖或黑屏且无法恢复。\n\n请勿在不知用途时将匹配码交给任何人。\n\n确定要显示匹配码吗？</string>
+    <string name="zt_ai_debug_port_note">默认端口：19998（局域网访问，所有请求须带 ?code=匹配码）</string>
+    <string name="zt_ai_debug_root_title">Root 完全调试</string>
+    <string name="zt_ai_debug_root_summary">su/ADB/系统级控制/UI自动化（仅 Root 机，极高危）</string>
+    <string name="zt_ai_debug_root_disclaimer_title">Root 完全调试 — 致命风险</string>
+    <string name="zt_ai_debug_root_disclaimer_message">开启后，AI 可通过 su 获得与 Root 用户相同的权限：\n\n• 执行任意系统命令（含 rm/dd 等）\n• 修改 /system、/data 等系统分区\n• UI 自动化（点击/滑动/输入）\n• 开启网络 ADB、读写任意路径\n• 查看 dumpsys/dmesg/进程/包列表\n\n可能导致：永久变砖、黑屏无法开机、数据全部丢失、账号泄露。\n\n此操作不可逆。仅建议在专用 Root 调试机上使用，用毕必须关闭。\n\n您确认承担一切后果（含变砖）？</string>
+    <string name="zt_ai_debug_root_warning">【Root 警告】开启后 AI 拥有 Root 级完全控制权，可能导致变砖、黑屏、数据永久丢失。无论是否 Root，上方匹配码本身已是极高危。</string>
+    <string name="settings_keyword_summary">设置双击终端功能,选择 自定义命令、键盘、禁用</string>
+    <string name="settings_keyword_summary1">当前选择</string>
+    <string name="settings_keyword_item1">键盘</string>
+    <string name="settings_keyword_item2">禁用</string>
+    <string name="settings_keyword_item3">自定义命令</string>
+
+    <string name="save_path">设置存储路径 (测试版本)</string>
+    <string name="save_path_summary">
+        设置当前存储路径目录\n
+        内部存储/xinhao\n
+        内部存储/Android/data/com.termux/files/xinhao\n
+        请注意 Android data 目录复制文件需要一点相关知识</string>
+    <string name="backup_success_android">备份完成，备份文件在->内部存储/Android/data/com.termux/files/xinhao/data/|目录下</string>
+    <string name="add_containers">新增容器</string>
+    <string name="item_containers_path">路径:</string>
+    <string name="item_containers_toast_create_system_error">系统创建失败!请重试</string>
+    <string name="item_containers_dialog_input_linux_name">"请输入新的linux名称"</string>
+    <string name="item_containers_toast_def_system">"默认系统"</string>
+    <string name="item_containers_error_system">"损坏的系统"</string>
+    <string name="item_containers_toast_config_error">"配置文件已损坏，请重新进入创建,多点几次,直到进入为止"</string>
+    <string name="item_containers_toast_settings_ok_reboot">"设置已生效!请重启APP"</string>
+    <string name="item_containers_dialog_no_need">"不需要"</string>
+    <string name="item_containers_dialog_need">"需要"</string>
+    <string name="item_containers_dialog_manual_exit">"请手动退出APP"</string>
+    <string name="item_containers_dialog_msg">"切换成功!\n重启APP生效\n需要重启吗\n其实点击需要没用\n自己手动重启\n进入任务管理器,一般点击 '□'这个建，然后滑退APP "</string>
+    <string name="item_containers_dialog_read_failed">"读取失败!"</string>
+    <string name="item_containers_toast_ignoring_operations">"操作忽略"</string>
+    <string name="item_containers_dialog_don_t_delete_it">"别删除"</string>
+    <string name="item_containers_dialog_i_don_t_delete_it">我不删除</string>
+    <string name="item_containers_dialog_deleted_successfully">"删除成功!"</string>
+    <string name="item_containers_toast_clearing_system_residues">"正在清除系统残留文件"</string>
+    <string name="item_containers_dialog_delete_system_loading_msg">"时间长短，由您的系统大小决定的"</string>
+    <string name="item_containers_dialog_delete_system_loading_title">正在删除,请耐心等待...</string>
+    <string name="item_containers_toast_not_delete_main_system">你不能删除主系统</string>
+    <string name="item_containers_dialog_i_m_sure">"我确定"</string>
+    <string name="item_containers_dialog_delete_system_msg">"请确保你的sd卡权限未被获取!\n否则很可能会清空你SD卡(内部存储)上的所有内容!\n否则很可能会清空你SD卡(内部存储)上的所有内容!\n否则很可能会清空你SD卡(内部存储)上的所有内容!\n你确定要删除掉你的系统吗?\n请慎重,删除后你的数据不可恢复!!!!!!"</string>
+    <string name="item_containers_dialog_delete_system_title">你确定要删除吗</string>
+    <string name="item_containers_main_name">主容器</string>
+    <string name="item_containers_time">创建时间:</string>
+    <string name="install_empty_android">Android/data/files/xinhao/module,没有模块包</string>
+    <string name="code_editor_loading">目录模式：请在左侧选择要编辑的文件；文件加载中请稍候</string>
+
+    <string name="zt_crash_history_title">历史报错</string>
+    <string name="zt_crash_history_settings_summary">自动保存闪退记录，可查看详情、删除单项或全部清空；AI 调试端口 19998 也可访问</string>
+    <string name="zt_crash_history_hint">应用闪退时会自动记录异常信息，最多保留 100 条。</string>
+    <string name="zt_crash_history_empty">暂无历史报错记录</string>
+    <string name="zt_crash_history_clear_all">全部清空</string>
+    <string name="zt_crash_history_clear_all_confirm">确定要清空所有历史报错记录吗？此操作不可恢复。</string>
+    <string name="zt_crash_history_delete_confirm">确定要删除这条报错记录吗？</string>
+    <string name="zt_crash_history_detail_title">报错详情</string>
+    <string name="zt_crash_history_not_found">记录不存在或已被删除</string>
+    <string name="zt_crash_history_thread">线程: %1$s · 版本: %2$s</string>
+    <string name="zt_crash_history_detail_meta">时间: %1$s\n线程: %2$s\n版本: %3$s\n异常: %4$s\n消息: %5$s</string>
+
+    <string name="x11_so_install_error">Termux:X11 loader 安装失败，请检查网络后重试</string>
+    <string name="permission_denied_toast">无权限</string>
+    <string name="x11_need_foreground">需要在前台界面操作</string>
+    <string name="x11_install_failed">安装 Termux:X11 失败：%1$s</string>
+    <string name="install_unknown_sources_denied">未授予安装未知来源应用权限</string>
+    <string name="update_available_title">发现新版本 %1$s</string>
+    <string name="update_available_message">有新的 ZeroTermux 版本可用。</string>
+    <string name="update_download">下载</string>
+    <string name="update_later">稍后</string>
+    <string name="x11_signature_conflict_title">签名不一致</string>
+    <string name="x11_signature_conflict_message">已安装的 Termux:X11 与本应用签名不同，需要先卸载再安装。</string>
+    <string name="x11_signature_conflict_uninstall">卸载</string>
+    <string name="x11_install_asset_missing">发布版本里缺少 loader：%1$s</string>
+    <string name="x11_install_network">网络或 GitHub 接口失败：%1$s</string>
+    <string name="update_is_latest">已是最新版本</string>
+    <string name="update_check_failed">检查更新失败，请检查网络</string>
+</resources>

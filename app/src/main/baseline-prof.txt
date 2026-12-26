@@ -1,0 +1,9 @@
+HSPLcom/termux/app/TermuxApplication;->onCreate()V
+HSPLcom/termux/app/TermuxApplication;->attachBaseContext(Landroid/content/Context;)V
+HSPLcom/termux/app/TermuxActivity;->onCreate(Landroid/os/Bundle;)V
+HSPLcom/termux/zerocore/config/mainmenu/MainMenuConfig;->init(Landroid/content/Context;)V
+HSPLcom/termux/zerocore/config/mainmenu/ProgramMainMenuConfig;->getProgramMainMenuCategoryDatas(Landroid/content/Context;)Ljava/util/ArrayList;
+Lcom/termux/app/TermuxActivity;
+Lcom/termux/zerocore/config/mainmenu/MainMenuConfig;
+Lcom/termux/zerocore/config/mainmenu/view/adapter/MainMenuAdapter;
+Lcom/termux/zerocore/drawer/ZtDrawerHeader;

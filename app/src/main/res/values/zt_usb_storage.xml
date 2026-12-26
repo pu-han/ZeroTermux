@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resources for the vendored libaums UsbDocumentProvider (Apache-2.0). -->
+<resources>
+    <bool name="isAtLeastKitKat">false</bool>
+    <string name="storage_root">USB-Storage</string>
+</resources>

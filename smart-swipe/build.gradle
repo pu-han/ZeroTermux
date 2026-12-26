@@ -1,0 +1,32 @@
+// Vendored SmartSwipe v1.1.2 (Apache-2.0) - see NOTICE.md
+apply plugin: 'com.android.library'
+
+android {
+    namespace "com.billy.android.swipe"
+    compileSdkVersion project.properties.compileSdkVersion.toInteger()
+    compileSdkMinor = 2
+    buildToolsVersion "37.0.0"
+
+    defaultConfig {
+        minSdkVersion project.properties.minSdkVersion.toInteger()
+        targetSdkVersion project.properties.targetSdkVersion.toInteger()
+        consumerProguardFiles 'proguard-rules.pro'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation libs.androidx.annotation.annotation
+    implementation libs.androidx.core.core
+}
